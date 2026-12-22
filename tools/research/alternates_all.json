@@ -1,0 +1,2498 @@
+[
+  {
+    "name": "Adhered Iron Plate",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Iron Plate",
+        "qty": 3.0
+      },
+      {
+        "item": "Rubber",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 16.0,
+    "note": null
+  },
+  {
+    "name": "Alclad Casing",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Aluminum Ingot",
+        "qty": 20.0
+      },
+      {
+        "item": "Copper Ingot",
+        "qty": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Aluminum Casing",
+        "qty": 15.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": null
+  },
+  {
+    "name": "Aluminum Beam",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "item": "Aluminum Ingot",
+        "qty": 3.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Steel Beam",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": null
+  },
+  {
+    "name": "Aluminum Rod",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "item": "Aluminum Ingot",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Iron Rod",
+        "qty": 7.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": null
+  },
+  {
+    "name": "Automated Miner",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Steel Pipe",
+        "qty": 4.0
+      },
+      {
+        "item": "Iron Plate",
+        "qty": 4.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Portable Miner",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 60.0,
+    "note": null
+  },
+  {
+    "name": "Automated Speed Wiring",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Stator",
+        "qty": 2.0
+      },
+      {
+        "item": "Wire",
+        "qty": 40.0
+      },
+      {
+        "item": "High-Speed Connector",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Automated Wiring",
+        "qty": 4.0
+      }
+    ],
+    "time_sec": 32.0,
+    "note": null
+  },
+  {
+    "name": "Basic Iron Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "item": "Iron Ore",
+        "qty": 5.0
+      },
+      {
+        "item": "Limestone",
+        "qty": 8.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Iron Ingot",
+        "qty": 10.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": null
+  },
+  {
+    "name": "Biocoal",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "item": "Biomass",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Coal",
+        "qty": 6.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": null
+  },
+  {
+    "name": "Bolted Frame",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 3.0
+      },
+      {
+        "item": "Screws",
+        "qty": 56.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Modular Frame",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 24.0,
+    "note": null
+  },
+  {
+    "name": "Bolted Iron Plate",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Iron Plate",
+        "qty": 18.0
+      },
+      {
+        "item": "Screws",
+        "qty": 50.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": "no rubber or plastic; screw-heavy plate recipe (uses 50 screws per 3 plates)"
+  },
+  {
+    "name": "Cast Screws",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "item": "Iron Ingot",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Screws",
+        "qty": 20.0
+      }
+    ],
+    "time_sec": 24.0,
+    "note": "no iron rods needed; 5 iron ingots gives 20 screws"
+  },
+  {
+    "name": "Caterium Circuit Board",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Plastic",
+        "qty": 10.0
+      },
+      {
+        "item": "Quickwire",
+        "qty": 30.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Circuit Board",
+        "qty": 7.0
+      }
+    ],
+    "time_sec": 48.0,
+    "note": null
+  },
+  {
+    "name": "Caterium Computer",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Circuit Board",
+        "qty": 4.0
+      },
+      {
+        "item": "Quickwire",
+        "qty": 14.0
+      },
+      {
+        "item": "Rubber",
+        "qty": 6.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Computer",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 16.0,
+    "note": null
+  },
+  {
+    "name": "Caterium Wire",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "item": "Caterium Ingot",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Wire",
+        "qty": 8.0
+      }
+    ],
+    "time_sec": 4.0,
+    "note": "high wire yield per caterium ingot (1 ingot gives 8 wire)"
+  },
+  {
+    "name": "Charcoal",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "item": "Wood",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Coal",
+        "qty": 10.0
+      }
+    ],
+    "time_sec": 4.0,
+    "note": null
+  },
+  {
+    "name": "Cheap Silica",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Raw Quartz",
+        "qty": 3.0
+      },
+      {
+        "item": "Limestone",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Silica",
+        "qty": 7.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": "silica from raw quartz plus limestone, with no water or sulfur"
+  },
+  {
+    "name": "Classic Battery",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Sulfur",
+        "qty": 6.0
+      },
+      {
+        "item": "Alclad Aluminum Sheet",
+        "qty": 7.0
+      },
+      {
+        "item": "Plastic",
+        "qty": 8.0
+      },
+      {
+        "item": "Wire",
+        "qty": 12.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Battery",
+        "qty": 4.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": null
+  },
+  {
+    "name": "Cloudy Diamonds",
+    "machine": "Particle Accelerator",
+    "inputs": [
+      {
+        "item": "Coal",
+        "qty": 12.0
+      },
+      {
+        "item": "Limestone",
+        "qty": 24.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Diamonds",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 3.0,
+    "note": null
+  },
+  {
+    "name": "Coated Cable",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Wire",
+        "qty": 5.0
+      },
+      {
+        "item": "Heavy Oil Residue",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Cable",
+        "qty": 9.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": null
+  },
+  {
+    "name": "Coated Iron Canister",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Iron Plate",
+        "qty": 2.0
+      },
+      {
+        "item": "Copper Sheet",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Empty Canister",
+        "qty": 4.0
+      }
+    ],
+    "time_sec": 4.0,
+    "note": null
+  },
+  {
+    "name": "Coated Iron Plate",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Iron Ingot",
+        "qty": 5.0
+      },
+      {
+        "item": "Plastic",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Iron Plate",
+        "qty": 10.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": null
+  },
+  {
+    "name": "Coke Steel Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "item": "Iron Ore",
+        "qty": 15.0
+      },
+      {
+        "item": "Petroleum Coke",
+        "qty": 15.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Steel Ingot",
+        "qty": 20.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": "saves coal by using petroleum coke; more steel per iron ore"
+  },
+  {
+    "name": "Compacted Steel Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "item": "Iron Ore",
+        "qty": 2.0
+      },
+      {
+        "item": "Compacted Coal",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Steel Ingot",
+        "qty": 4.0
+      }
+    ],
+    "time_sec": 24.0,
+    "note": "saves coal; needs compacted coal (sulfur chain)"
+  },
+  {
+    "name": "Cooling Device",
+    "machine": "Blender",
+    "inputs": [
+      {
+        "item": "Heat Sink",
+        "qty": 4.0
+      },
+      {
+        "item": "Motor",
+        "qty": 1.0
+      },
+      {
+        "item": "Nitrogen Gas",
+        "qty": 24.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Cooling System",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 24.0,
+    "note": null
+  },
+  {
+    "name": "Copper Alloy Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "item": "Copper Ore",
+        "qty": 5.0
+      },
+      {
+        "item": "Iron Ore",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Copper Ingot",
+        "qty": 10.0
+      }
+    ],
+    "time_sec": 6.0,
+    "note": null
+  },
+  {
+    "name": "Copper Rotor",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Copper Sheet",
+        "qty": 6.0
+      },
+      {
+        "item": "Screws",
+        "qty": 52.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Rotor",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 16.0,
+    "note": "no iron rods; uses copper sheet and screws instead of rods"
+  },
+  {
+    "name": "Crystal Computer",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Circuit Board",
+        "qty": 3.0
+      },
+      {
+        "item": "Crystal Oscillator",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Computer",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 36.0,
+    "note": "fewer circuit boards per computer; uses crystal oscillators"
+  },
+  {
+    "name": "Dark Matter Crystallization",
+    "machine": "Particle Accelerator",
+    "inputs": [
+      {
+        "item": "Dark Matter Residue",
+        "qty": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Dark Matter Crystal",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 3.0,
+    "note": null
+  },
+  {
+    "name": "Dark Matter Trap",
+    "machine": "Particle Accelerator",
+    "inputs": [
+      {
+        "item": "Time Crystal",
+        "qty": 1.0
+      },
+      {
+        "item": "Dark Matter Residue",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Dark Matter Crystal",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 2.0,
+    "note": null
+  },
+  {
+    "name": "Dark-Ion Fuel",
+    "machine": "Converter",
+    "inputs": [
+      {
+        "item": "Packaged Rocket Fuel",
+        "qty": 12.0
+      },
+      {
+        "item": "Dark Matter Crystal",
+        "qty": 4.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Ionized Fuel",
+        "qty": 10.0
+      },
+      {
+        "item": "Compacted Coal",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 3.0,
+    "note": null
+  },
+  {
+    "name": "Diluted Fuel",
+    "machine": "Blender",
+    "inputs": [
+      {
+        "item": "Heavy Oil Residue",
+        "qty": 5.0
+      },
+      {
+        "item": "Water",
+        "qty": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Fuel",
+        "qty": 10.0
+      }
+    ],
+    "time_sec": 6.0,
+    "note": "fuel from heavy oil residue plus water (10 fuel from 5 HOR and 10 water)"
+  },
+  {
+    "name": "Diluted Packaged Fuel",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Heavy Oil Residue",
+        "qty": 1.0
+      },
+      {
+        "item": "Packaged Water",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Packaged Fuel",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 2.0,
+    "note": null
+  },
+  {
+    "name": "Distilled Silica",
+    "machine": "Blender",
+    "inputs": [
+      {
+        "item": "Dissolved Silica",
+        "qty": 12.0
+      },
+      {
+        "item": "Limestone",
+        "qty": 5.0
+      },
+      {
+        "item": "Water",
+        "qty": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Silica",
+        "qty": 27.0
+      },
+      {
+        "item": "Water",
+        "qty": 8.0
+      }
+    ],
+    "time_sec": 6.0,
+    "note": null
+  },
+  {
+    "name": "Electric Motor",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Electromagnetic Control Rod",
+        "qty": 1.0
+      },
+      {
+        "item": "Rotor",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Motor",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 16.0,
+    "note": null
+  },
+  {
+    "name": "Electrode Aluminum Scrap",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Alumina Solution",
+        "qty": 12.0
+      },
+      {
+        "item": "Petroleum Coke",
+        "qty": 4.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Aluminum Scrap",
+        "qty": 20.0
+      },
+      {
+        "item": "Water",
+        "qty": 7.0
+      }
+    ],
+    "time_sec": 4.0,
+    "note": "more aluminum scrap per alumina solution; uses petroleum coke"
+  },
+  {
+    "name": "Electrode Circuit Board",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Rubber",
+        "qty": 4.0
+      },
+      {
+        "item": "Petroleum Coke",
+        "qty": 8.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Circuit Board",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": null
+  },
+  {
+    "name": "Electromagnetic Connection Rod",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Stator",
+        "qty": 2.0
+      },
+      {
+        "item": "High-Speed Connector",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Electromagnetic Control Rod",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 15.0,
+    "note": null
+  },
+  {
+    "name": "Encased Industrial Pipe",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Steel Pipe",
+        "qty": 6.0
+      },
+      {
+        "item": "Concrete",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Encased Industrial Beam",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 15.0,
+    "note": null
+  },
+  {
+    "name": "Fertile Uranium",
+    "machine": "Blender",
+    "inputs": [
+      {
+        "item": "Uranium",
+        "qty": 5.0
+      },
+      {
+        "item": "Uranium Waste",
+        "qty": 5.0
+      },
+      {
+        "item": "Nitric Acid",
+        "qty": 3.0
+      },
+      {
+        "item": "Sulfuric Acid",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Non-Fissile Uranium",
+        "qty": 20.0
+      },
+      {
+        "item": "Water",
+        "qty": 8.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": null
+  },
+  {
+    "name": "Fine Black Powder",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Sulfur",
+        "qty": 1.0
+      },
+      {
+        "item": "Compacted Coal",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Black Powder",
+        "qty": 6.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": null
+  },
+  {
+    "name": "Fine Concrete",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Silica",
+        "qty": 3.0
+      },
+      {
+        "item": "Limestone",
+        "qty": 12.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Concrete",
+        "qty": 10.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": null
+  },
+  {
+    "name": "Flexible Framework",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Modular Frame",
+        "qty": 1.0
+      },
+      {
+        "item": "Steel Beam",
+        "qty": 6.0
+      },
+      {
+        "item": "Rubber",
+        "qty": 8.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Versatile Framework",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 16.0,
+    "note": null
+  },
+  {
+    "name": "Fused Quartz Crystal",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "item": "Raw Quartz",
+        "qty": 25.0
+      },
+      {
+        "item": "Coal",
+        "qty": 12.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Quartz Crystal",
+        "qty": 18.0
+      }
+    ],
+    "time_sec": 20.0,
+    "note": null
+  },
+  {
+    "name": "Fused Quickwire",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Caterium Ingot",
+        "qty": 1.0
+      },
+      {
+        "item": "Copper Ingot",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Quickwire",
+        "qty": 12.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": "saves caterium: 1 caterium ingot + 5 copper gives 12 quickwire"
+  },
+  {
+    "name": "Fused Wire",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Copper Ingot",
+        "qty": 4.0
+      },
+      {
+        "item": "Caterium Ingot",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Wire",
+        "qty": 30.0
+      }
+    ],
+    "time_sec": 20.0,
+    "note": null
+  },
+  {
+    "name": "Heat Exchanger",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Aluminum Casing",
+        "qty": 3.0
+      },
+      {
+        "item": "Rubber",
+        "qty": 3.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Heat Sink",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 6.0,
+    "note": null
+  },
+  {
+    "name": "Heat-Fused Frame",
+    "machine": "Blender",
+    "inputs": [
+      {
+        "item": "Heavy Modular Frame",
+        "qty": 1.0
+      },
+      {
+        "item": "Aluminum Ingot",
+        "qty": 50.0
+      },
+      {
+        "item": "Nitric Acid",
+        "qty": 8.0
+      },
+      {
+        "item": "Fuel",
+        "qty": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Fused Modular Frame",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 20.0,
+    "note": null
+  },
+  {
+    "name": "Heavy Encased Frame",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Modular Frame",
+        "qty": 8.0
+      },
+      {
+        "item": "Encased Industrial Beam",
+        "qty": 10.0
+      },
+      {
+        "item": "Steel Pipe",
+        "qty": 36.0
+      },
+      {
+        "item": "Concrete",
+        "qty": 22.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Heavy Modular Frame",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 64.0,
+    "note": "no rubber needed; built from concrete, steel pipe and encased beams"
+  },
+  {
+    "name": "Heavy Flexible Frame",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Modular Frame",
+        "qty": 5.0
+      },
+      {
+        "item": "Encased Industrial Beam",
+        "qty": 3.0
+      },
+      {
+        "item": "Rubber",
+        "qty": 20.0
+      },
+      {
+        "item": "Screws",
+        "qty": 104.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Heavy Modular Frame",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 16.0,
+    "note": "needs oil (rubber) and many screws; alternative to the encased frame"
+  },
+  {
+    "name": "Heavy Oil Residue",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Crude Oil",
+        "qty": 3.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Heavy Oil Residue",
+        "qty": 4.0
+      },
+      {
+        "item": "Polymer Resin",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 6.0,
+    "note": null
+  },
+  {
+    "name": "Infused Uranium Cell",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Uranium",
+        "qty": 5.0
+      },
+      {
+        "item": "Silica",
+        "qty": 3.0
+      },
+      {
+        "item": "Sulfur",
+        "qty": 5.0
+      },
+      {
+        "item": "Quickwire",
+        "qty": 15.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Encased Uranium Cell",
+        "qty": 4.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": null
+  },
+  {
+    "name": "Instant Plutonium Cell",
+    "machine": "Particle Accelerator",
+    "inputs": [
+      {
+        "item": "Non-Fissile Uranium",
+        "qty": 150.0
+      },
+      {
+        "item": "Aluminum Casing",
+        "qty": 20.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Encased Plutonium Cell",
+        "qty": 20.0
+      }
+    ],
+    "time_sec": 120.0,
+    "note": null
+  },
+  {
+    "name": "Instant Scrap",
+    "machine": "Blender",
+    "inputs": [
+      {
+        "item": "Bauxite",
+        "qty": 15.0
+      },
+      {
+        "item": "Coal",
+        "qty": 10.0
+      },
+      {
+        "item": "Sulfuric Acid",
+        "qty": 5.0
+      },
+      {
+        "item": "Water",
+        "qty": 6.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Aluminum Scrap",
+        "qty": 30.0
+      },
+      {
+        "item": "Water",
+        "qty": 5.0
+      }
+    ],
+    "time_sec": 6.0,
+    "note": "fast aluminum scrap from bauxite and coal; needs sulfuric acid"
+  },
+  {
+    "name": "Insulated Cable",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Wire",
+        "qty": 9.0
+      },
+      {
+        "item": "Rubber",
+        "qty": 6.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Cable",
+        "qty": 20.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": null
+  },
+  {
+    "name": "Insulated Crystal Oscillator",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Quartz Crystal",
+        "qty": 10.0
+      },
+      {
+        "item": "Rubber",
+        "qty": 7.0
+      },
+      {
+        "item": "AI Limiter",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Crystal Oscillator",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 32.0,
+    "note": null
+  },
+  {
+    "name": "Iron Alloy Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "item": "Iron Ore",
+        "qty": 8.0
+      },
+      {
+        "item": "Copper Ore",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Iron Ingot",
+        "qty": 15.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": "stretches iron ore by mixing in copper ore (8 iron + 2 copper gives 15 ingots)"
+  },
+  {
+    "name": "Iron Pipe",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "item": "Iron Ingot",
+        "qty": 20.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Steel Pipe",
+        "qty": 5.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": null
+  },
+  {
+    "name": "Iron Wire",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "item": "Iron Ingot",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Wire",
+        "qty": 9.0
+      }
+    ],
+    "time_sec": 24.0,
+    "note": null
+  },
+  {
+    "name": "Leached Caterium Ingot",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Caterium Ore",
+        "qty": 9.0
+      },
+      {
+        "item": "Sulfuric Acid",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Caterium Ingot",
+        "qty": 6.0
+      }
+    ],
+    "time_sec": 10.0,
+    "note": null
+  },
+  {
+    "name": "Leached Copper Ingot",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Copper Ore",
+        "qty": 9.0
+      },
+      {
+        "item": "Sulfuric Acid",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Copper Ingot",
+        "qty": 22.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": null
+  },
+  {
+    "name": "Leached Iron Ingot",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Iron Ore",
+        "qty": 5.0
+      },
+      {
+        "item": "Sulfuric Acid",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Iron Ingot",
+        "qty": 10.0
+      }
+    ],
+    "time_sec": 6.0,
+    "note": null
+  },
+  {
+    "name": "Molded Beam",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "item": "Steel Ingot",
+        "qty": 24.0
+      },
+      {
+        "item": "Concrete",
+        "qty": 16.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Steel Beam",
+        "qty": 9.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": null
+  },
+  {
+    "name": "Molded Steel Pipe",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "item": "Steel Ingot",
+        "qty": 5.0
+      },
+      {
+        "item": "Concrete",
+        "qty": 3.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Steel Pipe",
+        "qty": 5.0
+      }
+    ],
+    "time_sec": 6.0,
+    "note": null
+  },
+  {
+    "name": "Nitro Rocket Fuel",
+    "machine": "Blender",
+    "inputs": [
+      {
+        "item": "Fuel",
+        "qty": 4.0
+      },
+      {
+        "item": "Nitrogen Gas",
+        "qty": 3.0
+      },
+      {
+        "item": "Sulfur",
+        "qty": 4.0
+      },
+      {
+        "item": "Coal",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Rocket Fuel",
+        "qty": 6.0
+      },
+      {
+        "item": "Compacted Coal",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 2.4,
+    "note": null
+  },
+  {
+    "name": "OC Supercomputer",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Radio Control Unit",
+        "qty": 2.0
+      },
+      {
+        "item": "Cooling System",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Supercomputer",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 20.0,
+    "note": null
+  },
+  {
+    "name": "Oil-Based Diamonds",
+    "machine": "Particle Accelerator",
+    "inputs": [
+      {
+        "item": "Crude Oil",
+        "qty": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Diamonds",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 3.0,
+    "note": null
+  },
+  {
+    "name": "Petroleum Diamonds",
+    "machine": "Particle Accelerator",
+    "inputs": [
+      {
+        "item": "Petroleum Coke",
+        "qty": 24.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Diamonds",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 2.0,
+    "note": null
+  },
+  {
+    "name": "Pink Diamonds",
+    "machine": "Converter",
+    "inputs": [
+      {
+        "item": "Coal",
+        "qty": 8.0
+      },
+      {
+        "item": "Quartz Crystal",
+        "qty": 3.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Diamonds",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 4.0,
+    "note": null
+  },
+  {
+    "name": "Plastic AI Limiter",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Quickwire",
+        "qty": 30.0
+      },
+      {
+        "item": "Plastic",
+        "qty": 7.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "AI Limiter",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 15.0,
+    "note": null
+  },
+  {
+    "name": "Plastic Smart Plating",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 1.0
+      },
+      {
+        "item": "Rotor",
+        "qty": 1.0
+      },
+      {
+        "item": "Plastic",
+        "qty": 3.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Smart Plating",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 24.0,
+    "note": "fewer rotors per plate; needs plastic, so needs oil"
+  },
+  {
+    "name": "Plutonium Fuel Unit",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Encased Plutonium Cell",
+        "qty": 20.0
+      },
+      {
+        "item": "Pressure Conversion Cube",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Plutonium Fuel Rod",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 120.0,
+    "note": null
+  },
+  {
+    "name": "Polymer Resin",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Crude Oil",
+        "qty": 6.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Polymer Resin",
+        "qty": 13.0
+      },
+      {
+        "item": "Heavy Oil Residue",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 6.0,
+    "note": null
+  },
+  {
+    "name": "Pure Aluminum Ingot",
+    "machine": "Smelter",
+    "inputs": [
+      {
+        "item": "Aluminum Scrap",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Aluminum Ingot",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 2.0,
+    "note": null
+  },
+  {
+    "name": "Pure Caterium Ingot",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Caterium Ore",
+        "qty": 2.0
+      },
+      {
+        "item": "Water",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Caterium Ingot",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 5.0,
+    "note": "needs water, but 2 ore per ingot saves caterium ore; no coal"
+  },
+  {
+    "name": "Pure Copper Ingot",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Copper Ore",
+        "qty": 6.0
+      },
+      {
+        "item": "Water",
+        "qty": 4.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Copper Ingot",
+        "qty": 15.0
+      }
+    ],
+    "time_sec": 24.0,
+    "note": "saves copper ore: 6 ore + 4 water gives 15 ingots; needs water"
+  },
+  {
+    "name": "Pure Iron Ingot",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Iron Ore",
+        "qty": 7.0
+      },
+      {
+        "item": "Water",
+        "qty": 4.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Iron Ingot",
+        "qty": 13.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": "saves iron ore: 7 ore + 4 water gives 13 ingots (vs 1:1 standard); needs water and oil"
+  },
+  {
+    "name": "Pure Quartz Crystal",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Raw Quartz",
+        "qty": 9.0
+      },
+      {
+        "item": "Water",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Quartz Crystal",
+        "qty": 7.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": null
+  },
+  {
+    "name": "Quartz Purification",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Raw Quartz",
+        "qty": 24.0
+      },
+      {
+        "item": "Nitric Acid",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Quartz Crystal",
+        "qty": 15.0
+      },
+      {
+        "item": "Dissolved Silica",
+        "qty": 12.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": null
+  },
+  {
+    "name": "Quickwire Cable",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Quickwire",
+        "qty": 3.0
+      },
+      {
+        "item": "Rubber",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Cable",
+        "qty": 11.0
+      }
+    ],
+    "time_sec": 24.0,
+    "note": null
+  },
+  {
+    "name": "Quickwire Stator",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Steel Pipe",
+        "qty": 4.0
+      },
+      {
+        "item": "Quickwire",
+        "qty": 15.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Stator",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 15.0,
+    "note": "no wire needed; uses quickwire and steel pipe"
+  },
+  {
+    "name": "Radio Connection Unit",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Heat Sink",
+        "qty": 4.0
+      },
+      {
+        "item": "High-Speed Connector",
+        "qty": 2.0
+      },
+      {
+        "item": "Quartz Crystal",
+        "qty": 12.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Radio Control Unit",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 16.0,
+    "note": null
+  },
+  {
+    "name": "Radio Control System",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Crystal Oscillator",
+        "qty": 1.0
+      },
+      {
+        "item": "Circuit Board",
+        "qty": 10.0
+      },
+      {
+        "item": "Aluminum Casing",
+        "qty": 60.0
+      },
+      {
+        "item": "Rubber",
+        "qty": 30.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Radio Control Unit",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 40.0,
+    "note": null
+  },
+  {
+    "name": "Recycled Plastic",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Rubber",
+        "qty": 6.0
+      },
+      {
+        "item": "Fuel",
+        "qty": 6.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Plastic",
+        "qty": 12.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": "makes plastic from rubber and fuel, avoiding crude oil for plastic"
+  },
+  {
+    "name": "Recycled Rubber",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Plastic",
+        "qty": 6.0
+      },
+      {
+        "item": "Fuel",
+        "qty": 6.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Rubber",
+        "qty": 12.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": "makes rubber from plastic and fuel, avoiding crude oil for rubber"
+  },
+  {
+    "name": "Rigor Motor",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Rotor",
+        "qty": 3.0
+      },
+      {
+        "item": "Stator",
+        "qty": 3.0
+      },
+      {
+        "item": "Crystal Oscillator",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Motor",
+        "qty": 6.0
+      }
+    ],
+    "time_sec": 48.0,
+    "note": "high-value motor recipe; needs rotors, stators and quartz"
+  },
+  {
+    "name": "Rubber Concrete",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Limestone",
+        "qty": 10.0
+      },
+      {
+        "item": "Rubber",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Concrete",
+        "qty": 9.0
+      }
+    ],
+    "time_sec": 6.0,
+    "note": null
+  },
+  {
+    "name": "Silicon Circuit Board",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Copper Sheet",
+        "qty": 11.0
+      },
+      {
+        "item": "Silica",
+        "qty": 11.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Circuit Board",
+        "qty": 5.0
+      }
+    ],
+    "time_sec": 24.0,
+    "note": null
+  },
+  {
+    "name": "Silicon High-Speed Connector",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Quickwire",
+        "qty": 60.0
+      },
+      {
+        "item": "Silica",
+        "qty": 25.0
+      },
+      {
+        "item": "Circuit Board",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "High-Speed Connector",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 40.0,
+    "note": null
+  },
+  {
+    "name": "Sloppy Alumina",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Bauxite",
+        "qty": 10.0
+      },
+      {
+        "item": "Water",
+        "qty": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Alumina Solution",
+        "qty": 12.0
+      }
+    ],
+    "time_sec": 3.0,
+    "note": "alumina solution from bauxite and water with no sulfuric acid"
+  },
+  {
+    "name": "Solid Steel Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "item": "Iron Ingot",
+        "qty": 2.0
+      },
+      {
+        "item": "Coal",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Steel Ingot",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 3.0,
+    "note": "uses iron ingots rather than ore and needs only 2 coal per 3 steel"
+  },
+  {
+    "name": "Steamed Copper Sheet",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Copper Ingot",
+        "qty": 3.0
+      },
+      {
+        "item": "Water",
+        "qty": 3.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Copper Sheet",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": null
+  },
+  {
+    "name": "Steel Canister",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "item": "Steel Ingot",
+        "qty": 4.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Empty Canister",
+        "qty": 4.0
+      }
+    ],
+    "time_sec": 6.0,
+    "note": null
+  },
+  {
+    "name": "Steel Cast Plate",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "item": "Iron Ingot",
+        "qty": 1.0
+      },
+      {
+        "item": "Steel Ingot",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Iron Plate",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 4.0,
+    "note": null
+  },
+  {
+    "name": "Steel Rod",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "item": "Steel Ingot",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Iron Rod",
+        "qty": 4.0
+      }
+    ],
+    "time_sec": 5.0,
+    "note": null
+  },
+  {
+    "name": "Steel Rotor",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Steel Pipe",
+        "qty": 2.0
+      },
+      {
+        "item": "Wire",
+        "qty": 6.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Rotor",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": "no screws or rods; uses steel pipe and wire"
+  },
+  {
+    "name": "Steel Screws",
+    "machine": "Constructor",
+    "inputs": [
+      {
+        "item": "Steel Beam",
+        "qty": 1.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Screws",
+        "qty": 52.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": "no iron rods; 1 steel beam gives 52 screws"
+  },
+  {
+    "name": "Steeled Frame",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 2.0
+      },
+      {
+        "item": "Steel Pipe",
+        "qty": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Modular Frame",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 60.0,
+    "note": "no rods or screws; uses steel pipe and reinforced plates"
+  },
+  {
+    "name": "Stitched Iron Plate",
+    "machine": "Assembler",
+    "inputs": [
+      {
+        "item": "Iron Plate",
+        "qty": 10.0
+      },
+      {
+        "item": "Wire",
+        "qty": 20.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 32.0,
+    "note": "no screws needed; uses wire instead (10 iron plate + 20 wire gives 3 plates)"
+  },
+  {
+    "name": "Super-State Computer",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Computer",
+        "qty": 3.0
+      },
+      {
+        "item": "Electromagnetic Control Rod",
+        "qty": 1.0
+      },
+      {
+        "item": "Battery",
+        "qty": 10.0
+      },
+      {
+        "item": "Wire",
+        "qty": 25.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Supercomputer",
+        "qty": 1.0
+      }
+    ],
+    "time_sec": 25.0,
+    "note": null
+  },
+  {
+    "name": "Tempered Caterium Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "item": "Caterium Ore",
+        "qty": 6.0
+      },
+      {
+        "item": "Petroleum Coke",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Caterium Ingot",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": null
+  },
+  {
+    "name": "Tempered Copper Ingot",
+    "machine": "Foundry",
+    "inputs": [
+      {
+        "item": "Copper Ore",
+        "qty": 5.0
+      },
+      {
+        "item": "Petroleum Coke",
+        "qty": 8.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Copper Ingot",
+        "qty": 12.0
+      }
+    ],
+    "time_sec": 12.0,
+    "note": null
+  },
+  {
+    "name": "Turbo Blend Fuel",
+    "machine": "Blender",
+    "inputs": [
+      {
+        "item": "Fuel",
+        "qty": 2.0
+      },
+      {
+        "item": "Heavy Oil Residue",
+        "qty": 4.0
+      },
+      {
+        "item": "Sulfur",
+        "qty": 3.0
+      },
+      {
+        "item": "Petroleum Coke",
+        "qty": 3.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Turbofuel",
+        "qty": 6.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": "stretches fuel into turbofuel using sulfur and petroleum coke"
+  },
+  {
+    "name": "Turbo Diamonds",
+    "machine": "Particle Accelerator",
+    "inputs": [
+      {
+        "item": "Coal",
+        "qty": 30.0
+      },
+      {
+        "item": "Packaged Turbofuel",
+        "qty": 2.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Diamonds",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 3.0,
+    "note": null
+  },
+  {
+    "name": "Turbo Electric Motor",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Motor",
+        "qty": 7.0
+      },
+      {
+        "item": "Radio Control Unit",
+        "qty": 9.0
+      },
+      {
+        "item": "Electromagnetic Control Rod",
+        "qty": 5.0
+      },
+      {
+        "item": "Rotor",
+        "qty": 7.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Turbo Motor",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 64.0,
+    "note": null
+  },
+  {
+    "name": "Turbo Heavy Fuel",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Heavy Oil Residue",
+        "qty": 5.0
+      },
+      {
+        "item": "Compacted Coal",
+        "qty": 4.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Turbofuel",
+        "qty": 4.0
+      }
+    ],
+    "time_sec": 8.0,
+    "note": null
+  },
+  {
+    "name": "Turbo Pressure Motor",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Motor",
+        "qty": 4.0
+      },
+      {
+        "item": "Pressure Conversion Cube",
+        "qty": 1.0
+      },
+      {
+        "item": "Packaged Nitrogen Gas",
+        "qty": 24.0
+      },
+      {
+        "item": "Stator",
+        "qty": 8.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Turbo Motor",
+        "qty": 2.0
+      }
+    ],
+    "time_sec": 32.0,
+    "note": null
+  },
+  {
+    "name": "Uranium Fuel Unit",
+    "machine": "Manufacturer",
+    "inputs": [
+      {
+        "item": "Encased Uranium Cell",
+        "qty": 100.0
+      },
+      {
+        "item": "Electromagnetic Control Rod",
+        "qty": 10.0
+      },
+      {
+        "item": "Crystal Oscillator",
+        "qty": 3.0
+      },
+      {
+        "item": "Rotor",
+        "qty": 10.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Uranium Fuel Rod",
+        "qty": 3.0
+      }
+    ],
+    "time_sec": 300.0,
+    "note": null
+  },
+  {
+    "name": "Wet Concrete",
+    "machine": "Refinery",
+    "inputs": [
+      {
+        "item": "Limestone",
+        "qty": 6.0
+      },
+      {
+        "item": "Water",
+        "qty": 5.0
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Concrete",
+        "qty": 4.0
+      }
+    ],
+    "time_sec": 3.0,
+    "note": "half the limestone per concrete (6 limestone + 5 water gives 4 concrete); needs oil"
+  }
+]

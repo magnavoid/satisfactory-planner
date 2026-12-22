@@ -1,0 +1,437 @@
+(function () {
+  'use strict';
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const KEY = 'sat-planner-v1';
+  let PRESETS = [];
+  let D, state, view, lastResult;
+  let zoom = 1, syncMode = () => {};
+
+  // ---------- helpers ----------
+  const $ = id => document.getElementById(id);
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') e.className = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  }
+  function s(tag, attrs, ...kids) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) if (v != null) e.setAttribute(k, v);
+    for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+    return e;
+  }
+  const fmt = (n, d = 2) => {
+    if (!isFinite(n)) return 'n/a';
+    const r = Math.abs(n) >= 100 ? Math.round(n * 10) / 10 : Math.round(n * Math.pow(10, d)) / Math.pow(10, d);
+    return r.toLocaleString(undefined, { maximumFractionDigits: Math.abs(n) >= 100 ? 1 : d });
+  };
+  function dur(min) {
+    if (!isFinite(min)) return 'never';
+    if (min < 1) return Math.round(min * 60) + ' s';
+    if (min < 120) return Math.round(min) + ' min';
+    const hrs = min / 60;
+    if (hrs < 48) return fmt(hrs, 1) + ' h';
+    return fmt(hrs / 24, 1) + ' days';
+  }
+  const unit = item => (D.items[item] && D.items[item].fluid ? 'm³' : '');
+  const mkClass = m => 'mk-' + m.replace(/\s+/g, '-');
+  const edited = () => { state.preset = ''; const el = $('preset'); if (el) el.value = ''; };
+  const craftable = () => Object.keys(D.items).filter(i => !D.items[i].raw && Solver.candidates(D, i).length).sort();
+
+  // ---------- state ----------
+  function defaults() {
+    return { targets: [{ item: 'Reinforced Iron Plate', rate: 10 }, { item: 'Rotor', rate: 3 }], choice: {}, preset: 'rip-rotor-overflow', mode: 'whole', miner: 'Miner Mk.2', purity: 'normal', belt: 'Mk.3', pipe: 'Mk.2', container: 'Standard', view: 'flow', tab: 'planner' };
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage may be unavailable */ }
+    window.claude?.hot?.snapshot?.(() => JSON.parse(JSON.stringify(state)));
+  }
+  function load(hotData) {
+    let st = null;
+    if (hotData && hotData.targets) st = hotData;
+    else { try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; } }
+    state = Object.assign(defaults(), st || {});
+    if (st && st.preset === undefined) state.preset = '';
+    state.targets = (state.targets || []).filter(t => D.items[t.item]);
+    if (!state.targets.length) state.targets = defaults().targets;
+  }
+
+  // ---------- targets and options ----------
+  function renderTargets() {
+    const box = $('targets');
+    box.replaceChildren();
+    state.targets.forEach((t, i) => {
+      box.append(h('div', { class: 'target' },
+        h('input', { type: 'text', id: 'tg-item-' + i, list: 'items-list', value: t.item, 'aria-label': 'Item ' + (i + 1), onchange: e => {
+          const v = e.target.value.trim();
+          if (D.items[v] && !D.items[v].raw) { t.item = v; edited(); update(); } else e.target.value = t.item;
+        } }),
+        h('input', { type: 'number', id: 'tg-rate-' + i, min: '0', step: 'any', value: t.rate, 'aria-label': 'Items per minute', onchange: e => { t.rate = Math.max(0, parseFloat(e.target.value) || 0); edited(); update(); } }),
+        h('button', { class: 'btn icon', type: 'button', 'aria-label': 'Remove ' + t.item, onclick: () => { state.targets.splice(i, 1); edited(); renderTargets(); update(); } }, '×')));
+    });
+  }
+  function bindOptions() {
+    const dl = $('items-list');
+    craftable().forEach(i => dl.append(h('option', { value: i })));
+    const sel = $('preset');
+    sel.append(h('option', { value: '' }, 'Choose an example…'));
+    [...new Set(PRESETS.map(p => p.group))].forEach(g => sel.append(h('optgroup', { label: g }, PRESETS.filter(p => p.group === g).map(p => h('option', { value: p.id }, p.name)))));
+    sel.value = state.preset || '';
+    sel.onchange = e => { if (e.target.value) applyPreset(e.target.value); };
+    D.belts.forEach(b => $('belt').append(h('option', { value: b.name }, `${b.name} (${b.rate}/min)`)));
+    D.pipes.forEach(p => $('pipe').append(h('option', { value: p.name }, `${p.name} (${p.rate} m³/min)`)));
+    for (const id of ['miner', 'purity', 'belt', 'pipe', 'container']) {
+      $(id).value = state[id];
+      $(id).onchange = e => { state[id] = e.target.value; update(); };
+    }
+    const seg = (id, key) => {
+      const root = $(id);
+      const sync = () => root.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state[key])));
+      root.querySelectorAll('button').forEach(b => b.onclick = () => { state[key] = b.dataset.v; sync(); update(); });
+      sync();
+      return sync;
+    };
+    syncMode = seg('seg-mode', 'mode'); seg('seg-view', 'view');
+    $('add-target').onclick = () => { state.targets.push({ item: 'Iron Plate', rate: 30 }); edited(); renderTargets(); update(); };
+    $('reset-recipes').onclick = () => { state.choice = {}; edited(); update(); };
+    $('copy-plan').onclick = copyPlan;
+    $('zoom-in').onclick = () => { zoom = Math.min(1.6, zoom + 0.15); drawFlow(lastResult); };
+    $('zoom-out').onclick = () => { zoom = Math.max(0.4, zoom - 0.15); drawFlow(lastResult); };
+  }
+
+  function applyPreset(id) {
+    const p = PRESETS.find(x => x.id === id); if (!p) return;
+    state.targets = p.targets.map(([item, rate]) => ({ item, rate }));
+    state.choice = {};
+    for (const [item, name] of Object.entries(p.recipes || {})) {
+      const r = D.recipes.find(x => x.name === name);
+      if (r) state.choice[item] = r.id;
+    }
+    state.mode = p.mode || 'whole'; state.preset = id;
+    syncMode(); renderTargets(); update();
+  }
+
+  // ---------- recompute and render ----------
+  function update() {
+    save();
+    const res = Solver.solve(D, state);
+    lastResult = res;
+    $('mode-hint').textContent = state.mode === 'whole'
+      ? 'Machines are rounded up and run at full speed. Extra output goes to overflow storage.'
+      : 'Machines are rounded up and underclocked so output matches demand. Little surplus.';
+    const cur = PRESETS.find(x => x.id === state.preset);
+    $('preset-note').textContent = cur ? cur.note : '';
+    renderSummary(res); renderWarnings(res);
+    const flow = state.view === 'flow';
+    $('stage').hidden = !flow; $('tables').hidden = flow; $('zoomctl').hidden = !flow;
+    $('viewhint').textContent = flow ? 'Click a machine node to change its recipe.' : 'Click a recipe name to change it.';
+    if (flow) drawFlow(res); else drawTables(res);
+  }
+
+  function totals(res) {
+    let mw = res.power, minerCount = 0;
+    const raws = Object.entries(res.raw).map(([item, rate]) => {
+      const ex = Solver.extraction(D, item, rate, state);
+      if (ex) { mw += ex.power; minerCount += ex.count; }
+      return { item, rate, ex };
+    }).sort((a, b) => b.rate - a.rate);
+    const machines = Object.values(res.machines).reduce((a, b) => a + b, 0);
+    const spill = [];
+    for (const n of Object.values(res.nodes)) for (const sp of n.surplus) spill.push({ node: n, item: sp.item, rate: sp.rate, byproduct: sp.byproduct });
+    return { mw, raws, machines, minerCount, spill };
+  }
+
+  function renderSummary(res) {
+    const t = totals(res);
+    const tile = (k, v, u) => h('div', { class: 'tile' }, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v, u ? h('small', null, u) : null));
+    $('summary').replaceChildren(
+      tile('Production machines', fmt(t.machines, 0)),
+      tile('Miners and extractors', fmt(t.minerCount, 0)),
+      tile('Power draw', fmt(t.mw, 1), 'MW'),
+      tile('Raw inputs', t.raws.length, t.raws.length === 1 ? 'type' : 'types'),
+      tile('Overflow streams', t.spill.length));
+  }
+
+  function renderWarnings(res) {
+    const box = $('warns'); box.replaceChildren();
+    res.warnings.forEach(w => box.append(h('p', { class: 'warn bad' }, w)));
+    const over = overLimit(res);
+    over.forEach(o => box.append(h('p', { class: 'warn' }, `${o.item} carries ${fmt(o.rate)}${unit(o.item) ? ' m³' : ''}/min between ${o.from} and ${o.to}. That is more than ${o.cap.name} (${o.cap.rate}/min). Split the line or use a faster belt.`)));
+    if (!Object.keys(res.nodes).length) box.append(h('p', { class: 'warn' }, 'Add a target item with a rate above zero.'));
+  }
+  function capFor(item) {
+    if (D.items[item] && D.items[item].fluid) { const p = D.pipes.find(x => x.name === state.pipe); return { name: 'Pipeline ' + p.name, rate: p.rate }; }
+    const b = D.belts.find(x => x.name === state.belt); return { name: 'Conveyor Belt ' + b.name, rate: b.rate };
+  }
+  function overLimit(res) {
+    const list = [];
+    for (const e of res.edges) {
+      const cap = capFor(e.item);
+      // Count one line per machine group; large flows are expected to be split, so only flag a single machine group's output.
+      if (e.rate > cap.rate + 1e-6) list.push({ item: e.item, rate: e.rate, from: e.from, to: e.to, cap });
+    }
+    return list;
+  }
+
+  // ---------- flow graph ----------
+  const SW = 292, NW = 214, NH = 84, RW = 176, RH = 66, GX = 150, GY = 26, PAD = 24;
+  function drawFlow(res) {
+    const stage = $('stage'); stage.replaceChildren();
+    const nodes = res.nodes, items = Object.keys(nodes);
+    if (!items.length) { stage.append(h('div', { class: 'empty' }, 'Nothing to plan yet. Add a target item and a rate per minute.')); return; }
+    const t = totals(res);
+    const level = {};
+    const lv = it => {
+      if (level[it] != null) return level[it];
+      const n = nodes[it]; if (!n) return (level[it] = 0);
+      level[it] = 0;
+      let m = 0; for (const i of n.inputs) m = Math.max(m, lv(i.item));
+      return (level[it] = m + 1);
+    };
+    items.forEach(lv);
+    const raws = Object.keys(res.raw);
+    raws.forEach(r => level['raw:' + r] = 0);
+    const maxL = Math.max(...items.map(i => level[i]));
+    const cols = [];
+    cols[0] = raws.map(r => ({ id: 'raw:' + r, item: r, raw: true }));
+    for (const i of items) (cols[level[i]] = cols[level[i]] || []).push({ id: i, item: i, node: nodes[i] });
+    const pos = {};
+    const dims = n => (n.raw ? [RW, RH] : [NW, NH]);
+    const colX = c => PAD + c * (NW + GX);
+    // order each column by the mean y of its sources, then stack
+    let totalH = 0;
+    cols.forEach((col, c) => {
+      if (!col) return;
+      col.forEach(n => {
+        const srcs = n.raw ? [] : n.node.inputs.map(i => pos[nodes[i.item] ? i.item : 'raw:' + i.item]).filter(Boolean);
+        n.key = srcs.length ? srcs.reduce((a, p) => a + p.y + p.h / 2, 0) / srcs.length : 0;
+      });
+      if (c > 0) col.sort((a, b) => a.key - b.key);
+      let y = PAD;
+      col.forEach(n => { const [w, hh] = dims(n); pos[n.id] = { x: colX(c) + (NW - w) / 2 * (n.raw ? 1 : 0), y, w, h: hh }; y += hh + GY; });
+      totalH = Math.max(totalH, y);
+    });
+    // overflow storage nodes in the last column
+    const spillCol = maxL + 1, spills = [];
+    const spillNodes = t.spill.map(sp => ({ sp, key: pos[sp.node.item].y }));
+    spillNodes.sort((a, b) => a.key - b.key);
+    let sy = PAD;
+    spillNodes.forEach(o => {
+      const y = Math.max(sy, o.key);
+      const p = { x: colX(spillCol), y, w: SW, h: NH };
+      spills.push({ sp: o.sp, p }); sy = y + NH + GY;
+    });
+    totalH = Math.max(totalH, sy);
+    const W = colX(spillCol) + (spills.length ? SW : -GX) + PAD, H = totalH + PAD;
+    const svg = s('svg', { width: W * zoom, height: H * zoom, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Production flow graph' });
+    const eg = s('g'), ng = s('g');
+    svg.append(eg, ng);
+    const over = new Set(overLimit(res).map(o => o.from + '>' + o.to));
+    // edges
+    const portY = (id, k, n) => { const p = pos[id]; const fan = n > 1 ? (k - (n - 1) / 2) * Math.min(14, (p.h - 20) / (n - 1)) : 0; return p.y + p.h / 2 + fan; };
+    const outCount = {}, inCount = {}, outIdx = {}, inIdx = {};
+    const eid = e => [e.raw ? 'raw:' + e.from : e.from, e.to];
+    res.edges.forEach(e => { const [a, b] = eid(e); outCount[a] = (outCount[a] || 0) + 1; inCount[b] = (inCount[b] || 0) + 1; });
+    res.edges.forEach(e => {
+      const [a, b] = eid(e);
+      const pa = pos[a], pb = pos[b]; if (!pa || !pb) return;
+      const k1 = outIdx[a] = (outIdx[a] || 0) + 1, k2 = inIdx[b] = (inIdx[b] || 0) + 1;
+      const x1 = pa.x + pa.w, y1 = portY(a, k1 - 1, outCount[a]), x2 = pb.x, y2 = portY(b, k2 - 1, inCount[b]);
+      const dx = Math.max(40, (x2 - x1) / 2);
+      const bad = over.has(e.from + '>' + e.to);
+      const w = 1.5 + Math.min(5, Math.log10(e.rate + 1) * 1.6);
+      eg.append(s('path', { class: 'edge' + (bad ? ' over' : ''), d: `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`, 'stroke-width': w }));
+      const lx = x1 + (x2 - x1) * 0.5, ly = y1 + (y2 - y1) * 0.5;
+      eg.append(s('text', { class: 'elabel' + (bad ? ' over' : ''), x: lx, y: ly - 5, 'text-anchor': 'middle' }, `${e.item} ${fmt(e.rate)}`));
+    });
+    // nodes
+    cols.forEach(col => col && col.forEach(n => {
+      const p = pos[n.id];
+      if (n.raw) {
+        const rate = res.raw[n.item], ex = Solver.extraction(D, n.item, rate, state);
+        ng.append(s('g', { class: 'node raw', transform: `translate(${p.x},${p.y})` },
+          s('title', null, `${n.item}: ${fmt(rate)}/min needed`),
+          s('rect', { class: 'card', width: p.w, height: p.h, rx: 6 }),
+          s('rect', { class: 'stripe', width: 6, height: p.h, rx: 2 }),
+          s('text', { class: 't1', x: 16, y: 24 }, n.item),
+          s('text', { class: 't2', x: 16, y: 43 }, `${fmt(rate)}${unit(n.item) ? ' m³' : ''}/min`),
+          s('text', { class: 't3', x: 16, y: 58 }, ex ? `${ex.count}× ${ex.label}` : 'External supply')));
+        return;
+      }
+      const nd = n.node, r = nd.recipe;
+      const primary = nd.outputs.find(o => o.item === nd.item).rate;
+      const g = s('g', { class: `node ${mkClass(r.machine)}${nd.target ? ' target' : ''}`, transform: `translate(${p.x},${p.y})`, tabindex: 0, role: 'button', 'aria-label': `${nd.item}. Change recipe.` });
+      g.addEventListener('click', () => pickRecipe(nd.item));
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickRecipe(nd.item); } });
+      g.append(
+        s('title', null, `${r.name} (${r.machine}). Click to change recipe.`),
+        s('rect', { class: 'card', width: p.w, height: p.h, rx: 6 }),
+        s('rect', { class: 'stripe', width: 6, height: p.h, rx: 2 }),
+        s('text', { class: 't1', x: 16, y: 24 }, nd.item),
+        s('text', { class: 't2', x: 16, y: 44 }, `${nd.count}× ${r.machine.replace('Particle Accelerator', 'Accelerator')}${nd.clock < 0.9995 ? ' @ ' + fmt(nd.clock * 100, 1) + '%' : ''}`),
+        s('text', { class: 't2', x: 16, y: 61 }, `${fmt(primary)}${unit(nd.item) ? ' m³' : ''}/min`),
+        s('text', { class: 't3', x: 16, y: 76 }, r.alt ? 'Alt: ' + r.name : fmt(nd.power, 1) + ' MW'));
+      if (nd.target) g.append(s('text', { class: 'tag', x: p.w - 10, y: 61, 'text-anchor': 'end', style: 'fill:var(--accent)' }, 'TARGET ' + fmt(nd.target) + '/min'));
+      else if (r.alt) g.append(s('text', { class: 'tag', x: p.w - 10, y: 61, 'text-anchor': 'end', style: 'fill:var(--accent)' }, 'ALT'));
+      ng.append(g);
+    }));
+    // overflow nodes + dashed edges
+    spills.forEach(({ sp, p }) => {
+      const src = pos[sp.node.item];
+      const x1 = src.x + src.w, y1 = src.y + src.h / 2, x2 = p.x, y2 = p.y + p.h / 2, dx = Math.max(40, (x2 - x1) / 2);
+      eg.append(s('path', { class: 'edge spill', d: `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`, 'stroke-width': 2 }));
+      const st = Solver.storage(D, sp.item, sp.rate, state.container);
+      ng.append(s('g', { class: 'node spill', transform: `translate(${p.x},${p.y})` },
+        s('title', null, `${st.name} holds ${st.capacity.toLocaleString()} ${st.unit} of ${sp.item}`),
+        s('rect', { class: 'card', width: p.w, height: p.h, rx: 6 }),
+        s('text', { class: 'tag', x: 12, y: 18, style: 'fill:var(--warn)' }, sp.byproduct ? 'BYPRODUCT OVERFLOW' : 'OVERFLOW STORAGE'),
+        s('text', { class: 't1', x: 12, y: 40 }, `${sp.item} +${fmt(sp.rate)}/min`),
+        s('text', { class: 't2', x: 12, y: 58 }, `${st.name} full in ${dur(st.minutesToFill)}`),
+        s('text', { class: 't3', x: 12, y: 74 }, `${st.capacity.toLocaleString()} ${st.unit} capacity`)));
+    });
+    stage.append(svg);
+  }
+
+  // ---------- tables ----------
+  function drawTables(res) {
+    const t = totals(res), box = $('tables'); box.replaceChildren();
+    const rows = res.order.map(i => res.nodes[i]).filter(Boolean).reverse();
+    const table = (head, body, cls) => h('div', { class: 'wrap' }, h('table', null, h('thead', null, h('tr', null, head.map((c, i) => h('th', { class: cls && cls[i] ? 'n' : null }, c)))), h('tbody', null, body)));
+    box.append(
+      h('div', { class: 'sec' }, h('h2', null, 'Machines'),
+        table(['Item', 'Recipe', 'Machines', 'Clock', 'Makes /min', 'Needs /min', 'MW'], rows.map(n => {
+          const out = n.outputs.find(o => o.item === n.item).rate;
+          return h('tr', null,
+            h('td', null, h('b', null, n.item), n.target ? h('span', { class: 'pill alt', style: 'margin-left:6px' }, 'target') : null),
+            h('td', { class: mkClass(n.recipe.machine) }, h('span', { class: 'dot' }), h('button', { class: 'btn', type: 'button', style: 'padding:2px 8px;font-weight:500', onclick: () => pickRecipe(n.item) }, n.recipe.name), ' ', n.recipe.alt ? h('span', { class: 'pill alt' }, 'ALT') : null, h('div', { class: 'small' }, n.recipe.machine)),
+            h('td', { class: 'n' }, n.count), h('td', { class: 'n' }, fmt(n.clock * 100, 1) + '%'),
+            h('td', { class: 'n' }, fmt(out)), h('td', { class: 'n' }, n.inputs.map(i => `${fmt(i.rate)} ${i.item}`).join(', ')),
+            h('td', { class: 'n' }, fmt(n.power, 1)));
+        }), [0, 0, 1, 1, 1, 0, 1])),
+      h('div', { class: 'sec' }, h('h2', null, 'Raw inputs'),
+        table(['Resource', 'Needs /min', 'Extractors', 'Per extractor', 'MW'], t.raws.map(r => h('tr', null,
+          h('td', null, h('b', null, r.item)), h('td', { class: 'n' }, fmt(r.rate) + (unit(r.item) ? ' m³' : '')),
+          h('td', { class: 'n' }, r.ex ? `${r.ex.count}× ${r.ex.label}` : 'External supply'),
+          h('td', { class: 'n' }, r.ex && r.ex.perMiner ? fmt(r.ex.perMiner) + '/min' : ''), h('td', { class: 'n' }, r.ex ? fmt(r.ex.power, 1) : ''))), [0, 1, 1, 1, 1])),
+      h('div', { class: 'sec' }, h('h2', null, 'Overflow storage'),
+        t.spill.length ? table(['Surplus item', 'From', '/min', 'Container', 'Fills in', 'Per hour', 'Sink points/min'], t.spill.map(sp => {
+          const st = Solver.storage(D, sp.item, sp.rate, state.container), pts = D.items[sp.item] && D.items[sp.item].sink;
+          return h('tr', null, h('td', null, h('b', null, sp.item), sp.byproduct ? h('span', { class: 'pill', style: 'margin-left:6px' }, 'byproduct') : null), h('td', null, sp.node.item),
+            h('td', { class: 'n' }, fmt(sp.rate)), h('td', null, `${st.name} (${st.capacity.toLocaleString()} ${st.unit})`), h('td', { class: 'n' }, dur(st.minutesToFill)),
+            h('td', { class: 'n' }, fmt(sp.rate * 60)), h('td', { class: 'n' }, pts ? fmt(pts * sp.rate) : 'not sinkable'));
+        }), [0, 0, 1, 0, 1, 1, 1]) : h('p', { class: 'hint' }, 'No surplus. Every machine output is consumed. Switch to whole machines to see rounding overflow.')));
+  }
+
+  // ---------- recipe picker ----------
+  function pickRecipe(item) {
+    const cands = Solver.candidates(D, item); if (cands.length < 1) return;
+    const cur = (state.choice[item] != null ? D.recipes.find(r => r.id === state.choice[item]) : null) || Solver.defaultRecipe(D, item);
+    const root = $('modal-root');
+    const close = () => { root.replaceChildren(); document.removeEventListener('keydown', esc); };
+    const esc = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', esc);
+    const list = cands.map(r => {
+      const out = r.out.find(o => o[0] === item)[1] * 60 / r.t;
+      return h('button', { class: 'opt', type: 'button', role: 'radio', 'aria-checked': String(r.id === cur.id), onclick: () => {
+        if (r.id === Solver.defaultRecipe(D, item).id) delete state.choice[item]; else state.choice[item] = r.id;
+        edited(); close(); update();
+      } },
+        h('div', { class: 'top' }, r.name, r.alt ? h('span', { class: 'pill alt' }, 'ALT') : h('span', { class: 'pill' }, 'STANDARD'), h('span', { class: 'pill ' + mkClass(r.machine) }, r.machine)),
+        h('div', { class: 'eq' }, `${r.in.map(([i, q]) => q + ' ' + i).join(' + ') || 'no inputs'} → ${r.out.map(([i, q]) => q + ' ' + i).join(' + ')} in ${r.t} s`),
+        h('div', { class: 'small' }, `${fmt(out)}/min per machine${r.unlock ? '. ' + r.unlock : ''}`));
+    });
+    root.replaceChildren(h('div', { class: 'scrim', onclick: e => { if (e.target.classList.contains('scrim')) close(); } },
+      h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Recipe for ' + item },
+        h('header', null, h('h3', null, 'Recipe for ' + item), h('button', { class: 'btn', type: 'button', onclick: close }, 'Close')),
+        h('div', { class: 'body', role: 'radiogroup' }, list))));
+    root.querySelector('.opt[aria-checked="true"]')?.focus();
+  }
+
+  // ---------- plain-text export ----------
+  function copyPlan() {
+    const res = lastResult, t = totals(res), L = [];
+    L.push('Targets: ' + state.targets.map(x => `${x.item} ${x.rate}/min`).join(', '));
+    L.push(`Sizing: ${state.mode === 'whole' ? 'whole machines at 100%' : 'underclocked'}. Power ${fmt(t.mw, 1)} MW.`);
+    L.push('', 'Machines');
+    res.order.slice().reverse().map(i => res.nodes[i]).filter(Boolean).forEach(n => L.push(`  ${n.count}x ${n.recipe.machine} - ${n.recipe.name}${n.recipe.alt ? ' (alt)' : ''} -> ${fmt(n.outputs.find(o => o.item === n.item).rate)} ${n.item}/min`));
+    L.push('', 'Raw inputs');
+    t.raws.forEach(r => L.push(`  ${fmt(r.rate)} ${r.item}/min${r.ex ? ` (${r.ex.count}x ${r.ex.label})` : ''}`));
+    if (t.spill.length) { L.push('', 'Overflow'); t.spill.forEach(sp => { const st = Solver.storage(D, sp.item, sp.rate, state.container); L.push(`  ${sp.item} +${fmt(sp.rate)}/min, ${st.name} fills in ${dur(st.minutesToFill)}`); }); }
+    const text = L.join('\n'), note = $('copy-note');
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => { note.textContent = 'Plan copied.'; }, () => { note.textContent = 'Copy was blocked here. Select the Tables view and copy from there.'; });
+  }
+
+  // ---------- reference tab ----------
+  function renderReference() {
+    const root = $('reference');
+    const recipeRow = r => h('tr', null,
+      h('td', null, h('b', null, r.name)), h('td', null, r.machine),
+      h('td', null, r.in.map(([i, q]) => `${q} ${i}`).join(' + ')), h('td', null, r.out.map(([i, q]) => `${q} ${i}`).join(' + ')),
+      h('td', { class: 'n' }, r.t + ' s'), h('td', { class: 'small' }, r.unlock || ''),
+      h('td', null, h('button', { class: 'btn', type: 'button', onclick: () => { state.choice[r.out[0][0]] = r.id; state.tab = 'planner'; if (!state.targets.some(t => t.item === r.out[0][0])) state.targets = [{ item: r.out[0][0], rate: 30 }]; edited(); renderTargets(); setTab('planner'); update(); } }, 'Use')));
+    const q = h('input', { type: 'text', id: 'alt-search', placeholder: 'Search recipes, items or machines', 'aria-label': 'Search recipes' });
+    const only = h('select', { id: 'alt-only', 'aria-label': 'Recipe filter' }, h('option', { value: 'alt' }, 'Alternate recipes'), h('option', { value: 'std' }, 'Standard recipes'), h('option', { value: 'all' }, 'All recipes'));
+    const body = h('tbody');
+    const draw = () => {
+      const term = q.value.trim().toLowerCase();
+      const list = D.recipes.filter(r => (only.value === 'all' || (only.value === 'alt') === r.alt) && (!term || (r.name + ' ' + r.machine + ' ' + r.in.map(x => x[0]).join(' ') + ' ' + r.out.map(x => x[0]).join(' ')).toLowerCase().includes(term)));
+      body.replaceChildren(...list.slice(0, 300).map(recipeRow));
+      count.textContent = `${list.length} recipes${list.length > 300 ? ' (showing 300, narrow the search)' : ''}`;
+    };
+    const count = h('span', { class: 'small' });
+    q.oninput = draw; only.onchange = draw;
+    const tiers = D.tiers.map(t => h('details', null, h('summary', null, `Tier ${t.tier}`, h('span', { class: 'small' }, `  ${t.milestones.length} milestones`)),
+      t.milestones.map(m => h('div', { class: 'ms' }, h('b', null, m.name), h('div', { class: 'small' }, 'Cost: ' + (m.cost.map(c => `${c.qty} ${c.item}`).join(', ') || 'none')), h('div', { class: 'small' }, 'Unlocks: ' + (m.unlocks.join(', ') || 'none listed'))))));
+    const mam = D.mam.map(t => h('details', null, h('summary', null, t.tree, h('span', { class: 'small' }, `  ${t.nodes.length} nodes`)),
+      t.nodes.map(n => h('div', { class: 'ms' }, h('b', null, n.name), h('div', { class: 'small' }, 'Cost: ' + ((n.cost || []).map(c => `${c.qty} ${c.item}`).join(', ') || 'see wiki')), n.unlocks && n.unlocks.length ? h('div', { class: 'small' }, 'Unlocks: ' + n.unlocks.join(', ')) : null))));
+    const minutes = h('input', { type: 'number', id: 'se-min', value: '60', min: '1', step: '1', style: 'width:90px', 'aria-label': 'Minutes to deliver one phase' });
+    const space = D.space.map(p => h('div', { class: 'row', style: 'justify-content:space-between;border-top:1px solid var(--line);padding:8px 0' },
+      h('div', null, h('b', null, 'Phase ' + p.phase), h('div', { class: 'small' }, p.parts.map(x => `${x.qty.toLocaleString()} ${x.item}`).join(', '))),
+      h('button', { class: 'btn', type: 'button', onclick: () => {
+        const m = Math.max(1, parseFloat(minutes.value) || 60);
+        state.targets = p.parts.map(x => ({ item: x.item, rate: Math.round(x.qty / m * 100) / 100 })).filter(t => D.items[t.item]);
+        state.choice = {}; edited(); renderTargets(); setTab('planner'); update();
+      } }, 'Plan this phase')));
+    root.replaceChildren(h('div', { class: 'ref-grid' },
+      h('div', { class: 'sec' }, h('h2', null, 'Recipe browser'),
+        h('p', { class: 'hint' }, 'Standard and alternate recipes with per-craft quantities. "Use" selects the recipe in the planner.'),
+        h('div', { class: 'row', style: 'margin:10px 0' }, q, only, count),
+        h('div', { class: 'wrap' }, h('table', null, h('thead', null, h('tr', null, ['Recipe', 'Machine', 'Inputs', 'Outputs', 'Time', 'Unlock', ''].map(c => h('th', null, c)))), body))),
+      h('div', { class: 'sec' }, h('h2', null, 'Space Elevator'),
+        h('div', { class: 'row', style: 'margin-bottom:6px' }, h('label', { for: 'se-min' }, 'Deliver each phase in'), minutes, h('span', null, 'minutes')), space),
+      h('div', { class: 'sec' }, h('h2', null, 'Hub tiers and milestones'), tiers),
+      h('div', { class: 'sec' }, h('h2', null, 'MAM research'), mam)));
+    draw();
+  }
+
+  // ---------- tabs ----------
+  function setTab(name) {
+    state.tab = name;
+    $('planner').hidden = name !== 'planner'; $('reference').hidden = name !== 'reference';
+    document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+    if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
+    if (name === 'reference' && !$('reference').firstChild) renderReference();
+    if (name === 'planner' && lastResult) update();
+  }
+
+  // ---------- boot ----------
+  function start(hotData) {
+    Promise.all([fetch('data.json').then(r => r.json()), fetch('presets.json').then(r => r.json()).catch(() => [])]).then(([data, presets]) => {
+      D = data; PRESETS = presets;
+      load(hotData || {});
+      $('datanote').textContent = `${D.recipes.length} recipes · ${D.recipes.filter(r => r.alt).length} alternates`;
+      bindOptions(); renderTargets();
+      document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+      window.addEventListener('hashchange', () => { const n = location.hash.slice(1); if (n === 'planner' || n === 'reference') setTab(n); });
+      const hashTab = location.hash.slice(1);
+      update();
+      setTab(hashTab === 'reference' || hashTab === 'planner' ? hashTab : state.tab);
+    }).catch(err => { $('planner').replaceChildren(h('p', { class: 'empty' }, 'Could not load recipe data (' + err.message + ').')); });
+  }
+  if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+})();

@@ -1,0 +1,31 @@
+{
+  "generators": [
+    {"name": "Biomass Burner", "mw": 30, "fuel": [{"item": "Leaves", "per_min": 120}, {"item": "Mycelia", "per_min": 90}, {"item": "Wood", "per_min": 18}, {"item": "Biomass", "per_min": 10}, {"item": "Solid Biofuel", "per_min": 4}, {"item": "Packaged Liquid Biofuel", "per_min": 2.4}], "water_per_min": 0, "waste": []},
+    {"name": "Coal-Powered Generator", "mw": 75, "fuel": [{"item": "Coal", "per_min": 15}, {"item": "Compacted Coal", "per_min": 7.14}, {"item": "Petroleum Coke", "per_min": 25}], "water_per_min": 45, "waste": []},
+    {"name": "Fuel-Powered Generator", "mw": 250, "fuel": [{"item": "Fuel", "per_min": 20}, {"item": "Liquid Biofuel", "per_min": 20}, {"item": "Turbofuel", "per_min": 7.5}, {"item": "Rocket Fuel", "per_min": 4.17}, {"item": "Ionized Fuel", "per_min": 3}], "water_per_min": null, "waste": []},
+    {"name": "Geothermal Generator", "mw": 200, "fuel": [], "water_per_min": 0, "waste": []},
+    {"name": "Nuclear Power Plant", "mw": 2500, "fuel": [{"item": "Uranium Fuel Rod", "per_min": 0.2}, {"item": "Plutonium Fuel Rod", "per_min": 0.1}, {"item": "Ficsonium Fuel Rod", "per_min": 1}], "water_per_min": 240, "waste": [{"item": "Uranium Waste", "per_min": 10}, {"item": "Plutonium Waste", "per_min": 1}]},
+    {"name": "Alien Power Augmenter", "mw": 500, "fuel": [{"item": "Alien Power Matrix", "per_min": 5}], "water_per_min": 0, "waste": []}
+  ],
+  "machines": [
+    {"name": "Miner Mk.1", "mw_min": 2.0, "mw_max": 16.8, "somersloop_slots": 0},
+    {"name": "Miner Mk.2", "mw_min": 6.0, "mw_max": 50.4, "somersloop_slots": 0},
+    {"name": "Miner Mk.3", "mw_min": 18.0, "mw_max": 151.1, "somersloop_slots": 0},
+    {"name": "Smelter", "mw_min": 0.64, "mw_max": 13.43, "somersloop_slots": 1},
+    {"name": "Foundry", "mw_min": 2.56, "mw_max": 53.72, "somersloop_slots": 2},
+    {"name": "Constructor", "mw_min": 0.64, "mw_max": 13.43, "somersloop_slots": 1},
+    {"name": "Assembler", "mw_min": 2.4, "mw_max": 50.37, "somersloop_slots": 2},
+    {"name": "Manufacturer", "mw_min": 8.8, "mw_max": 184.68, "somersloop_slots": 4},
+    {"name": "Refinery", "mw_min": 4.8, "mw_max": 100.73, "somersloop_slots": 2},
+    {"name": "Blender", "mw_min": 12, "mw_max": 251.83, "somersloop_slots": 4},
+    {"name": "Packager", "mw_min": 1.6, "mw_max": 33.58, "somersloop_slots": 0},
+    {"name": "Particle Accelerator", "mw_min": 250, "mw_max": 1500, "somersloop_slots": 4},
+    {"name": "Quantum Encoder", "mw_min": 0.1, "mw_max": 2000, "somersloop_slots": 4},
+    {"name": "Converter", "mw_min": 100, "mw_max": 400, "somersloop_slots": 2},
+    {"name": "Water Extractor", "mw_min": 3.2, "mw_max": 67.2, "somersloop_slots": 0},
+    {"name": "Oil Extractor", "mw_min": 6.4, "mw_max": 134.31, "somersloop_slots": 0},
+    {"name": "Resource Well Pressurizer", "mw_min": 24, "mw_max": 503.66, "somersloop_slots": 0},
+    {"name": "Resource Well Extractor (Fracking Extractor)", "mw_min": 0, "mw_max": 0, "somersloop_slots": null},
+    {"name": "Equipment Workshop", "mw_min": null, "mw_max": null, "somersloop_slots": null}
+  ]
+}

@@ -1,0 +1,1382 @@
+[
+  {
+    "name": "AI Limiter",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Copper Sheet",
+        "qty": 5
+      },
+      {
+        "item": "Quickwire",
+        "qty": 20
+      }
+    ],
+    "outputs": [
+      {
+        "item": "AI Limiter",
+        "qty": 1
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "Alclad Aluminum Sheet",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Aluminum Ingot",
+        "qty": 3
+      },
+      {
+        "item": "Copper Ingot",
+        "qty": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Alclad Aluminum Sheet",
+        "qty": 3
+      }
+    ],
+    "time_sec": 6,
+    "unlock": ""
+  },
+  {
+    "name": "Assembly Director System",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Adaptive Control Unit",
+        "qty": 2
+      },
+      {
+        "item": "Supercomputer",
+        "qty": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Assembly Director System",
+        "qty": 1
+      }
+    ],
+    "time_sec": 80,
+    "unlock": ""
+  },
+  {
+    "name": "Automated Wiring",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Stator",
+        "qty": 1
+      },
+      {
+        "item": "Cable",
+        "qty": 20
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Automated Wiring",
+        "qty": 1
+      }
+    ],
+    "time_sec": 24,
+    "unlock": ""
+  },
+  {
+    "name": "Black Powder",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Coal",
+        "qty": 1
+      },
+      {
+        "item": "Sulfur",
+        "qty": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Black Powder",
+        "qty": 2
+      }
+    ],
+    "time_sec": 4,
+    "unlock": ""
+  },
+  {
+    "name": "Circuit Board",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Copper Sheet",
+        "qty": 2
+      },
+      {
+        "item": "Plastic",
+        "qty": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Circuit Board",
+        "qty": 1
+      }
+    ],
+    "time_sec": 8,
+    "unlock": ""
+  },
+  {
+    "name": "Cluster Nobelisk",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Nobelisk",
+        "qty": 3
+      },
+      {
+        "item": "Smokeless Powder",
+        "qty": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Cluster Nobelisk",
+        "qty": 1
+      }
+    ],
+    "time_sec": 24,
+    "unlock": ""
+  },
+  {
+    "name": "Compacted Coal",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Coal",
+        "qty": 5
+      },
+      {
+        "item": "Sulfur",
+        "qty": 5
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Compacted Coal",
+        "qty": 5
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "Electromagnetic Control Rod",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Stator",
+        "qty": 3
+      },
+      {
+        "item": "AI Limiter",
+        "qty": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Electromagnetic Control Rod",
+        "qty": 2
+      }
+    ],
+    "time_sec": 30,
+    "unlock": ""
+  },
+  {
+    "name": "Encased Industrial Beam",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Steel Beam",
+        "qty": 3
+      },
+      {
+        "item": "Concrete",
+        "qty": 6
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Encased Industrial Beam",
+        "qty": 1
+      }
+    ],
+    "time_sec": 10,
+    "unlock": ""
+  },
+  {
+    "name": "Fabric",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Mycelia",
+        "qty": 1
+      },
+      {
+        "item": "Biomass",
+        "qty": 5
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Fabric",
+        "qty": 1
+      }
+    ],
+    "time_sec": 4,
+    "unlock": ""
+  },
+  {
+    "name": "Fancy Fireworks",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "FICSMAS Tree Branch",
+        "qty": 4
+      },
+      {
+        "item": "FICSMAS Bow",
+        "qty": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Fancy Fireworks",
+        "qty": 1
+      }
+    ],
+    "time_sec": 24,
+    "unlock": ""
+  },
+  {
+    "name": "Gas Nobelisk",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Nobelisk",
+        "qty": 1
+      },
+      {
+        "item": "Biomass",
+        "qty": 10
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Gas Nobelisk",
+        "qty": 1
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "Heat Sink",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Alclad Aluminum Sheet",
+        "qty": 5
+      },
+      {
+        "item": "Copper Sheet",
+        "qty": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Heat Sink",
+        "qty": 1
+      }
+    ],
+    "time_sec": 8,
+    "unlock": ""
+  },
+  {
+    "name": "Homing Rifle Ammo",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Rifle Ammo",
+        "qty": 20
+      },
+      {
+        "item": "High-Speed Connector",
+        "qty": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Homing Rifle Ammo",
+        "qty": 10
+      }
+    ],
+    "time_sec": 24,
+    "unlock": ""
+  },
+  {
+    "name": "Magnetic Field Generator",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Versatile Framework",
+        "qty": 5
+      },
+      {
+        "item": "Electromagnetic Control Rod",
+        "qty": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Magnetic Field Generator",
+        "qty": 2
+      }
+    ],
+    "time_sec": 120,
+    "unlock": ""
+  },
+  {
+    "name": "Modular Frame",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 3
+      },
+      {
+        "item": "Iron Rod",
+        "qty": 12
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Modular Frame",
+        "qty": 2
+      }
+    ],
+    "time_sec": 60,
+    "unlock": ""
+  },
+  {
+    "name": "Motor",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Rotor",
+        "qty": 2
+      },
+      {
+        "item": "Stator",
+        "qty": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Motor",
+        "qty": 1
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "Nobelisk",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Black Powder",
+        "qty": 2
+      },
+      {
+        "item": "Steel Pipe",
+        "qty": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Nobelisk",
+        "qty": 1
+      }
+    ],
+    "time_sec": 6,
+    "unlock": ""
+  },
+  {
+    "name": "Pulse Nobelisk",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Nobelisk",
+        "qty": 5
+      },
+      {
+        "item": "Crystal Oscillator",
+        "qty": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Pulse Nobelisk",
+        "qty": 5
+      }
+    ],
+    "time_sec": 60,
+    "unlock": ""
+  },
+  {
+    "name": "Reinforced Iron Plate",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Iron Plate",
+        "qty": 6
+      },
+      {
+        "item": "Screws",
+        "qty": 12
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 1
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "Rifle Ammo",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Copper Sheet",
+        "qty": 3
+      },
+      {
+        "item": "Smokeless Powder",
+        "qty": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Rifle Ammo",
+        "qty": 15
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "Rotor",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Iron Rod",
+        "qty": 5
+      },
+      {
+        "item": "Screws",
+        "qty": 25
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Rotor",
+        "qty": 1
+      }
+    ],
+    "time_sec": 15,
+    "unlock": ""
+  },
+  {
+    "name": "Shatter Rebar",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Iron Rebar",
+        "qty": 2
+      },
+      {
+        "item": "Quartz Crystal",
+        "qty": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Shatter Rebar",
+        "qty": 1
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "Smart Plating",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 1
+      },
+      {
+        "item": "Rotor",
+        "qty": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Smart Plating",
+        "qty": 1
+      }
+    ],
+    "time_sec": 30,
+    "unlock": ""
+  },
+  {
+    "name": "Sparkly Fireworks",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "FICSMAS Tree Branch",
+        "qty": 3
+      },
+      {
+        "item": "FICSMAS Actual Snow",
+        "qty": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Sparkly Fireworks",
+        "qty": 1
+      }
+    ],
+    "time_sec": 24,
+    "unlock": ""
+  },
+  {
+    "name": "Stator",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Steel Pipe",
+        "qty": 3
+      },
+      {
+        "item": "Wire",
+        "qty": 8
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Stator",
+        "qty": 1
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "Stun Rebar",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Iron Rebar",
+        "qty": 1
+      },
+      {
+        "item": "Quickwire",
+        "qty": 5
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Stun Rebar",
+        "qty": 1
+      }
+    ],
+    "time_sec": 6,
+    "unlock": ""
+  },
+  {
+    "name": "Sweet Fireworks",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "FICSMAS Tree Branch",
+        "qty": 6
+      },
+      {
+        "item": "Candy Cane",
+        "qty": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Sweet Fireworks",
+        "qty": 1
+      }
+    ],
+    "time_sec": 24,
+    "unlock": ""
+  },
+  {
+    "name": "Versatile Framework",
+    "machine": "Assembler",
+    "alt": false,
+    "inputs": [
+      {
+        "item": "Modular Frame",
+        "qty": 1
+      },
+      {
+        "item": "Steel Beam",
+        "qty": 12
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Versatile Framework",
+        "qty": 2
+      }
+    ],
+    "time_sec": 24,
+    "unlock": ""
+  },
+  {
+    "name": "Adhered Iron Plate",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Iron Plate",
+        "qty": 3
+      },
+      {
+        "item": "Rubber",
+        "qty": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 1
+      }
+    ],
+    "time_sec": 16,
+    "unlock": ""
+  },
+  {
+    "name": "Alclad Casing",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Aluminum Ingot",
+        "qty": 20
+      },
+      {
+        "item": "Copper Ingot",
+        "qty": 10
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Aluminum Casing",
+        "qty": 15
+      }
+    ],
+    "time_sec": 8,
+    "unlock": ""
+  },
+  {
+    "name": "Automated Miner",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Steel Pipe",
+        "qty": 4
+      },
+      {
+        "item": "Iron Plate",
+        "qty": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Portable Miner",
+        "qty": 1
+      }
+    ],
+    "time_sec": 60,
+    "unlock": ""
+  },
+  {
+    "name": "Bolted Frame",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 3
+      },
+      {
+        "item": "Screws",
+        "qty": 56
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Modular Frame",
+        "qty": 2
+      }
+    ],
+    "time_sec": 24,
+    "unlock": ""
+  },
+  {
+    "name": "Bolted Iron Plate",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Iron Plate",
+        "qty": 18
+      },
+      {
+        "item": "Screws",
+        "qty": 50
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 3
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "Caterium Circuit Board",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Plastic",
+        "qty": 10
+      },
+      {
+        "item": "Quickwire",
+        "qty": 30
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Circuit Board",
+        "qty": 7
+      }
+    ],
+    "time_sec": 48,
+    "unlock": ""
+  },
+  {
+    "name": "Cheap Silica",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Raw Quartz",
+        "qty": 3
+      },
+      {
+        "item": "Limestone",
+        "qty": 5
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Silica",
+        "qty": 7
+      }
+    ],
+    "time_sec": 8,
+    "unlock": ""
+  },
+  {
+    "name": "Coated Iron Canister",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Iron Plate",
+        "qty": 2
+      },
+      {
+        "item": "Copper Sheet",
+        "qty": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Empty Canister",
+        "qty": 4
+      }
+    ],
+    "time_sec": 4,
+    "unlock": ""
+  },
+  {
+    "name": "Coated Iron Plate",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Iron Ingot",
+        "qty": 5
+      },
+      {
+        "item": "Plastic",
+        "qty": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Iron Plate",
+        "qty": 10
+      }
+    ],
+    "time_sec": 8,
+    "unlock": ""
+  },
+  {
+    "name": "Copper Rotor",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Copper Sheet",
+        "qty": 6
+      },
+      {
+        "item": "Screws",
+        "qty": 52
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Rotor",
+        "qty": 3
+      }
+    ],
+    "time_sec": 16,
+    "unlock": ""
+  },
+  {
+    "name": "Crystal Computer",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Circuit Board",
+        "qty": 3
+      },
+      {
+        "item": "Crystal Oscillator",
+        "qty": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Computer",
+        "qty": 2
+      }
+    ],
+    "time_sec": 36,
+    "unlock": ""
+  },
+  {
+    "name": "Electric Motor",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Electromagnetic Control Rod",
+        "qty": 1
+      },
+      {
+        "item": "Rotor",
+        "qty": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Motor",
+        "qty": 2
+      }
+    ],
+    "time_sec": 16,
+    "unlock": ""
+  },
+  {
+    "name": "Electrode Circuit Board",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Rubber",
+        "qty": 4
+      },
+      {
+        "item": "Petroleum Coke",
+        "qty": 8
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Circuit Board",
+        "qty": 1
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "Electromagnetic Connection Rod",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Stator",
+        "qty": 2
+      },
+      {
+        "item": "High-Speed Connector",
+        "qty": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Electromagnetic Control Rod",
+        "qty": 2
+      }
+    ],
+    "time_sec": 15,
+    "unlock": ""
+  },
+  {
+    "name": "Encased Industrial Pipe",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Steel Pipe",
+        "qty": 6
+      },
+      {
+        "item": "Concrete",
+        "qty": 5
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Encased Industrial Beam",
+        "qty": 1
+      }
+    ],
+    "time_sec": 15,
+    "unlock": ""
+  },
+  {
+    "name": "Fine Black Powder",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Sulfur",
+        "qty": 1
+      },
+      {
+        "item": "Compacted Coal",
+        "qty": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Black Powder",
+        "qty": 6
+      }
+    ],
+    "time_sec": 8,
+    "unlock": ""
+  },
+  {
+    "name": "Fine Concrete",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Silica",
+        "qty": 3
+      },
+      {
+        "item": "Limestone",
+        "qty": 12
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Concrete",
+        "qty": 10
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "Fused Quickwire",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Caterium Ingot",
+        "qty": 1
+      },
+      {
+        "item": "Copper Ingot",
+        "qty": 5
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Quickwire",
+        "qty": 12
+      }
+    ],
+    "time_sec": 8,
+    "unlock": ""
+  },
+  {
+    "name": "Fused Wire",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Copper Ingot",
+        "qty": 4
+      },
+      {
+        "item": "Caterium Ingot",
+        "qty": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Wire",
+        "qty": 30
+      }
+    ],
+    "time_sec": 20,
+    "unlock": ""
+  },
+  {
+    "name": "Heat Exchanger",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Aluminum Casing",
+        "qty": 3
+      },
+      {
+        "item": "Rubber",
+        "qty": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Heat Sink",
+        "qty": 1
+      }
+    ],
+    "time_sec": 6,
+    "unlock": ""
+  },
+  {
+    "name": "Insulated Cable",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Wire",
+        "qty": 9
+      },
+      {
+        "item": "Rubber",
+        "qty": 6
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Cable",
+        "qty": 20
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "OC Supercomputer",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Radio Control Unit",
+        "qty": 2
+      },
+      {
+        "item": "Cooling System",
+        "qty": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Supercomputer",
+        "qty": 1
+      }
+    ],
+    "time_sec": 20,
+    "unlock": ""
+  },
+  {
+    "name": "Plastic AI Limiter",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Quickwire",
+        "qty": 30
+      },
+      {
+        "item": "Plastic",
+        "qty": 7
+      }
+    ],
+    "outputs": [
+      {
+        "item": "AI Limiter",
+        "qty": 2
+      }
+    ],
+    "time_sec": 15,
+    "unlock": ""
+  },
+  {
+    "name": "Quickwire Cable",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Quickwire",
+        "qty": 3
+      },
+      {
+        "item": "Rubber",
+        "qty": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Cable",
+        "qty": 11
+      }
+    ],
+    "time_sec": 24,
+    "unlock": ""
+  },
+  {
+    "name": "Quickwire Stator",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Steel Pipe",
+        "qty": 4
+      },
+      {
+        "item": "Quickwire",
+        "qty": 15
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Stator",
+        "qty": 2
+      }
+    ],
+    "time_sec": 15,
+    "unlock": ""
+  },
+  {
+    "name": "Rubber Concrete",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Limestone",
+        "qty": 10
+      },
+      {
+        "item": "Rubber",
+        "qty": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Concrete",
+        "qty": 9
+      }
+    ],
+    "time_sec": 6,
+    "unlock": ""
+  },
+  {
+    "name": "Silicon Circuit Board",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Copper Sheet",
+        "qty": 11
+      },
+      {
+        "item": "Silica",
+        "qty": 11
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Circuit Board",
+        "qty": 5
+      }
+    ],
+    "time_sec": 24,
+    "unlock": ""
+  },
+  {
+    "name": "Steel Rotor",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Steel Pipe",
+        "qty": 2
+      },
+      {
+        "item": "Wire",
+        "qty": 6
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Rotor",
+        "qty": 1
+      }
+    ],
+    "time_sec": 12,
+    "unlock": ""
+  },
+  {
+    "name": "Steeled Frame",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 2
+      },
+      {
+        "item": "Steel Pipe",
+        "qty": 10
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Modular Frame",
+        "qty": 3
+      }
+    ],
+    "time_sec": 60,
+    "unlock": ""
+  },
+  {
+    "name": "Stitched Iron Plate",
+    "machine": "Assembler",
+    "alt": true,
+    "inputs": [
+      {
+        "item": "Iron Plate",
+        "qty": 10
+      },
+      {
+        "item": "Wire",
+        "qty": 20
+      }
+    ],
+    "outputs": [
+      {
+        "item": "Reinforced Iron Plate",
+        "qty": 3
+      }
+    ],
+    "time_sec": 32,
+    "unlock": ""
+  }
+]

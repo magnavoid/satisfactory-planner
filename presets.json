@@ -1,0 +1,368 @@
+[
+ {
+  "id": "iron-basics",
+  "group": "Early game",
+  "name": "Iron plates and rods",
+  "targets": [
+   [
+    "Iron Plate",
+    40
+   ],
+   [
+    "Iron Rod",
+    30
+   ]
+  ],
+  "mode": "whole",
+  "note": "One ingot supply feeds a Constructor row each for plates and rods. The plan needs 90 ore/min, which one Mk.1 miner on a pure node (120/min) covers."
+ },
+ {
+  "id": "rip-rotor-overflow",
+  "group": "Early game",
+  "name": "Reinforced plates and rotors with overflow",
+  "targets": [
+   [
+    "Reinforced Iron Plate",
+    10
+   ],
+   [
+    "Rotor",
+    3
+   ]
+  ],
+  "mode": "whole",
+  "note": "Whole machines overbuild the rotor, screw and rod lines, and the surplus goes to overflow storage: 1 Rotor/min, 20 Screw/min, 10 Iron Rod/min. Switch to Underclock to see it disappear."
+ },
+ {
+  "id": "modular-frame",
+  "group": "Early game",
+  "name": "Modular frames",
+  "targets": [
+   [
+    "Modular Frame",
+    6
+   ]
+  ],
+  "mode": "whole",
+  "note": "Modular Frames go into most mid-game parts. 3 Reinforced Iron Plate and 12 Iron Rod make 2 frames, so 6 frames/min takes 180 ore/min."
+ },
+ {
+  "id": "copper-basics",
+  "group": "Early game",
+  "name": "Wire, cable and copper sheet",
+  "targets": [
+   [
+    "Wire",
+    120
+   ],
+   [
+    "Cable",
+    30
+   ],
+   [
+    "Copper Sheet",
+    30
+   ]
+  ],
+  "mode": "whole",
+  "note": "Copper ore goes into one ingot line that splits three ways. Cable is made from wire, so the Wire machines serve both the wire target and the cable line."
+ },
+ {
+  "id": "concrete-steel",
+  "group": "Early game",
+  "name": "Steel beams and pipes",
+  "targets": [
+   [
+    "Steel Beam",
+    30
+   ],
+   [
+    "Steel Pipe",
+    30
+   ]
+  ],
+  "mode": "whole",
+  "note": "Both parts come from one Steel Ingot line, which needs iron ore and coal: 180 ingots/min feed the beam and pipe Constructors."
+ },
+ {
+  "id": "encased-beam",
+  "group": "Mid game",
+  "name": "Encased industrial beams",
+  "targets": [
+   [
+    "Encased Industrial Beam",
+    12
+   ]
+  ],
+  "mode": "whole",
+  "note": "An Assembler combines Steel Beam and Concrete. Raw inputs: 225 Limestone, 180 Iron Ore, 180 Coal."
+ },
+ {
+  "id": "computers",
+  "group": "Mid game",
+  "name": "Computers",
+  "targets": [
+   [
+    "Computer",
+    5
+   ]
+  ],
+  "mode": "exact",
+  "note": "Circuit boards, cable and plastic, with no iron at all: crude oil and copper ore are the only raw inputs. Plastic makes Heavy Oil Residue as a byproduct, and it lands in overflow."
+ },
+ {
+  "id": "plastic-rubber",
+  "group": "Mid game",
+  "name": "Plastic and rubber from oil",
+  "targets": [
+   [
+    "Plastic",
+    60
+   ],
+   [
+    "Rubber",
+    60
+   ]
+  ],
+  "mode": "whole",
+  "note": "Both recipes also make Heavy Oil Residue, which the plan shows as a byproduct stream. It can go to fuel production or storage. Crude oil needed: 180 m³/min."
+ },
+ {
+  "id": "heavy-modular-frame",
+  "group": "Mid game",
+  "name": "Heavy modular frames",
+  "targets": [
+   [
+    "Heavy Modular Frame",
+    4
+   ]
+  ],
+  "mode": "exact",
+  "note": "Each frame takes 5 Modular Frames, 20 steel pipes, 5 encased beams and 120 screws in a Manufacturer. The machine count is large, so check it before picking a build site."
+ },
+ {
+  "id": "aluminum",
+  "group": "Late game",
+  "name": "Aluminum casings and sheets",
+  "targets": [
+   [
+    "Alclad Aluminum Sheet",
+    60
+   ],
+   [
+    "Aluminum Casing",
+    60
+   ]
+  ],
+  "mode": "exact",
+  "note": "Bauxite becomes alumina solution, then scrap, then ingots, with water running through the plan. Surplus: 75 Water/min, 62.5 Silica/min."
+ },
+ {
+  "id": "batteries",
+  "group": "Late game",
+  "name": "Batteries",
+  "targets": [
+   [
+    "Battery",
+    20
+   ]
+  ],
+  "mode": "exact",
+  "note": "A Blender recipe that takes sulfuric acid, alumina solution and aluminum casing, so it needs a fluid network as well as belts."
+ },
+ {
+  "id": "turbo-motor",
+  "group": "Late game",
+  "name": "Turbo motors",
+  "targets": [
+   [
+    "Turbo Motor",
+    2
+   ]
+  ],
+  "mode": "exact",
+  "note": "Each Turbo Motor takes 4 Cooling Systems, 2 Radio Control Units, 4 Motors and 24 Rubber. The chain reaches 9 raw resources, so check the machine count before you build."
+ },
+ {
+  "id": "supercomputer",
+  "group": "Late game",
+  "name": "Supercomputers",
+  "targets": [
+   [
+    "Supercomputer",
+    2
+   ]
+  ],
+  "mode": "exact",
+  "note": "Each Supercomputer takes 4 Computers, 2 AI Limiters, 3 High-Speed Connectors and 28 Plastic in a Manufacturer."
+ },
+ {
+  "id": "nuclear-pasta",
+  "group": "Late game",
+  "name": "Nuclear pasta",
+  "targets": [
+   [
+    "Nuclear Pasta",
+    2
+   ]
+  ],
+  "mode": "exact",
+  "note": "Each Nuclear Pasta takes 200 Copper Powder and 1 Pressure Conversion Cube in a Particle Accelerator. The plan draws about 3,590 MW, and the accelerator power figure is an estimate."
+ },
+ {
+  "id": "space-elevator-2",
+  "group": "Late game",
+  "name": "Space Elevator phase 2 in one hour",
+  "targets": [
+   [
+    "Smart Plating",
+    16.67
+   ],
+   [
+    "Versatile Framework",
+    16.67
+   ],
+   [
+    "Automated Wiring",
+    1.67
+   ]
+  ],
+  "mode": "exact",
+  "note": "Phase 2 needs 1,000 Smart Plating, 1,000 Versatile Framework and 100 Automated Wiring. These rates deliver it in 60 minutes of steady production."
+ },
+ {
+  "id": "rip-standard",
+  "group": "Alternate recipes",
+  "name": "Reinforced plates, standard recipes",
+  "targets": [
+   [
+    "Reinforced Iron Plate",
+    10
+   ]
+  ],
+  "mode": "exact",
+  "recipes": {},
+  "note": "The baseline for the next two plans: 120 iron ore/min for 10 plates/min with no alternates, underclocked so nothing is wasted."
+ },
+ {
+  "id": "rip-bolted",
+  "group": "Alternate recipes",
+  "name": "Reinforced plates with Bolted Iron Plate",
+  "targets": [
+   [
+    "Reinforced Iron Plate",
+    10
+   ]
+  ],
+  "mode": "exact",
+  "recipes": {
+   "Reinforced Iron Plate": "Bolted Iron Plate"
+  },
+  "note": "Bolted Iron Plate makes 3 plates per cycle (15/min per assembler against 5), so it needs fewer assemblers, but it costs more screws: 132 ore/min against 120 for the standard recipe (10% more). The saving is in machines, and ore use goes up."
+ },
+ {
+  "id": "rip-pure",
+  "group": "Alternate recipes",
+  "name": "Reinforced plates, ore-efficient chain",
+  "targets": [
+   [
+    "Reinforced Iron Plate",
+    10
+   ]
+  ],
+  "mode": "exact",
+  "recipes": {
+   "Reinforced Iron Plate": "Bolted Iron Plate",
+   "Iron Ingot": "Pure Iron Ingot",
+   "Screw": "Cast Screw"
+  },
+  "note": "Combined with Bolted Iron Plate, Pure Iron Ingot (adds water) and Cast Screw (skips the rod stage) bring the plan to 71 ore/min against 120 (41% less). The cost is a refinery and a water supply."
+ },
+ {
+  "id": "rotor-steel",
+  "group": "Alternate recipes",
+  "name": "Rotors without screws",
+  "targets": [
+   [
+    "Rotor",
+    8
+   ]
+  ],
+  "mode": "exact",
+  "recipes": {
+   "Rotor": "Steel Rotor"
+  },
+  "note": "Steel Rotor uses steel pipe and wire in place of rods and screws. It needs 24 iron ore/min against 90 for standard rotors, plus coal for the steel."
+ },
+ {
+  "id": "rotor-standard",
+  "group": "Alternate recipes",
+  "name": "Rotors, standard recipe",
+  "targets": [
+   [
+    "Rotor",
+    8
+   ]
+  ],
+  "mode": "exact",
+  "note": "Baseline for the Steel Rotor plan: 90 iron ore/min for 8 rotors/min, and a lot of screws."
+ },
+ {
+  "id": "steel-solid",
+  "group": "Alternate recipes",
+  "name": "Steel ingots, Solid Steel recipe",
+  "targets": [
+   [
+    "Steel Ingot",
+    60
+   ]
+  ],
+  "mode": "exact",
+  "recipes": {
+   "Steel Ingot": "Solid Steel Ingot"
+  },
+  "note": "Solid Steel Ingot melts iron ingots with coal. It uses 40 ore/min and 40 coal/min for 60 steel against 60 ore and 60 coal for the standard recipe."
+ },
+ {
+  "id": "steel-standard",
+  "group": "Alternate recipes",
+  "name": "Steel ingots, standard recipe",
+  "targets": [
+   [
+    "Steel Ingot",
+    60
+   ]
+  ],
+  "mode": "exact",
+  "note": "Baseline for the Solid Steel plan: 60 ore/min and 60 coal/min for 60 steel ingots/min."
+ },
+ {
+  "id": "wire-fused",
+  "group": "Alternate recipes",
+  "name": "Wire from Fused Wire",
+  "targets": [
+   [
+    "Wire",
+    150
+   ]
+  ],
+  "mode": "exact",
+  "recipes": {
+   "Wire": "Fused Wire"
+  },
+  "note": "Fused Wire adds caterium ingots to cut copper use: 20 copper ore/min against 75 for the standard recipe. It only pays off with caterium nearby."
+ },
+ {
+  "id": "wire-standard",
+  "group": "Alternate recipes",
+  "name": "Wire, standard recipe",
+  "targets": [
+   [
+    "Wire",
+    150
+   ]
+  ],
+  "mode": "exact",
+  "note": "Baseline for the Fused Wire plan: 75 copper ore/min for 150 wire/min."
+ }
+]

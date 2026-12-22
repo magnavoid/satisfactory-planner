@@ -1,0 +1,7 @@
+[
+{"phase":1,"parts":[{"item":"Smart Plating","qty":50}]},
+{"phase":2,"parts":[{"item":"Smart Plating","qty":1000},{"item":"Versatile Framework","qty":1000},{"item":"Automated Wiring","qty":100}]},
+{"phase":3,"parts":[{"item":"Versatile Framework","qty":2500},{"item":"Modular Engine","qty":500},{"item":"Adaptive Control Unit","qty":100}]},
+{"phase":4,"parts":[{"item":"Assembly Director System","qty":500},{"item":"Magnetic Field Generator","qty":500},{"item":"Thermal Propulsion Rocket","qty":250},{"item":"Nuclear Pasta","qty":100}]},
+{"phase":5,"parts":[{"item":"Nuclear Pasta","qty":1000},{"item":"Biochemical Sculptor","qty":1000},{"item":"AI Expansion Server","qty":256},{"item":"Ballistic Warp Drive","qty":200}]}
+]

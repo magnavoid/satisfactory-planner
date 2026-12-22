@@ -1,0 +1,21 @@
+# Intermediate output of tools/merge.py (rebuilt from tools/research/)
+tools/recipes_merged.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local secrets and logs
+.env
+.env.*
+*.log
