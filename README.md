@@ -2,11 +2,14 @@
 
 A browser-based production planner for [Satisfactory](https://www.satisfactorygame.com/). Pick the items you want to make and how many per minute, and it works out the machines, power, miners and raw resources needed. Surplus output, such as extra screws or iron rods, is shown as overflow storage.
 
+Live site: https://magnavoid.github.io/satisfactory-planner/
+
 This is an unofficial fan project. It is not affiliated with or endorsed by Coffee Stain Studios.
 
 ## Features
 
 - The flow graph puts raw resources on the left and targets on the right. Arrows are labelled in items per minute, and each node shows its machine count, clock speed and power draw. A table view lists the same plan.
+- The Fit to screen button picks left to right or top to bottom, whichever shows the whole graph larger in your window, and sets the zoom to match. Nothing moves until you click it, and Reset view returns to the default.
 - Click any node to swap its recipe between the standard one and any alternate. Everything recalculates.
 - There are two sizing modes. Whole at 100% rounds machines up and runs them flat out, so extra output becomes overflow. Underclock rounds the count up and lowers the clock so output matches demand.
 - Surplus items and byproducts get their own overflow nodes. Each shows how long a Storage Container or Industrial Storage takes to fill and how many sink points per minute the surplus is worth.

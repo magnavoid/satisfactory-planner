@@ -4,7 +4,7 @@
   const KEY = 'sat-planner-v1';
   let PRESETS = [];
   let D, state, view, lastResult;
-  let zoom = 1, syncMode = () => {};
+  let zoom = 1, dir = 'lr', syncMode = () => {};
 
   // ---------- helpers ----------
   const $ = id => document.getElementById(id);
@@ -101,7 +101,9 @@
     $('reset-recipes').onclick = () => { state.choice = {}; edited(); update(); };
     $('copy-plan').onclick = copyPlan;
     $('zoom-in').onclick = () => { zoom = Math.min(1.6, zoom + 0.15); drawFlow(lastResult); };
-    $('zoom-out').onclick = () => { zoom = Math.max(0.4, zoom - 0.15); drawFlow(lastResult); };
+    $('zoom-out').onclick = () => { zoom = Math.max(0.3, zoom - 0.15); drawFlow(lastResult); };
+    $('fit-view').onclick = fitView;
+    $('reset-view').onclick = resetView;
   }
 
   function applyPreset(id) {
@@ -179,13 +181,11 @@
   }
 
   // ---------- flow graph ----------
-  const SW = 292, NW = 214, NH = 84, RW = 176, RH = 66, GX = 150, GY = 26, PAD = 24;
-  function drawFlow(res) {
-    const stage = $('stage'); stage.replaceChildren();
-    const nodes = res.nodes, items = Object.keys(nodes);
-    if (!items.length) { stage.append(h('div', { class: 'empty' }, 'Nothing to plan yet. Add a target item and a rate per minute.')); return; }
-    const t = totals(res);
-    const level = {};
+  const SW = 292, NW = 214, NH = 84, RW = 176, RH = 66, GX = 150, GY = 26, GYL = 112, GA = 24, PAD = 24;
+
+  /** Layers of nodes, counted from the raw resources, plus the overflow list. */
+  function graphModel(res) {
+    const nodes = res.nodes, items = Object.keys(nodes), level = {};
     const lv = it => {
       if (level[it] != null) return level[it];
       const n = nodes[it]; if (!n) return (level[it] = 0);
@@ -194,63 +194,82 @@
       return (level[it] = m + 1);
     };
     items.forEach(lv);
-    const raws = Object.keys(res.raw);
-    raws.forEach(r => level['raw:' + r] = 0);
-    const maxL = Math.max(...items.map(i => level[i]));
-    const cols = [];
-    cols[0] = raws.map(r => ({ id: 'raw:' + r, item: r, raw: true }));
-    for (const i of items) (cols[level[i]] = cols[level[i]] || []).push({ id: i, item: i, node: nodes[i] });
-    const pos = {};
-    const dims = n => (n.raw ? [RW, RH] : [NW, NH]);
-    const colX = c => PAD + c * (NW + GX);
-    // order each column by the mean y of its sources, then stack
-    let totalH = 0;
-    cols.forEach((col, c) => {
-      if (!col) return;
-      col.forEach(n => {
+    const layers = [Object.keys(res.raw).map(r => ({ id: 'raw:' + r, item: r, raw: true }))];
+    for (const i of items) (layers[level[i]] = layers[level[i]] || []).push({ id: i, item: i, node: nodes[i] });
+    return { layers, maxL: Math.max(...items.map(i => level[i])), spills: totals(res).spill };
+  }
+
+  /** Node positions for one direction: 'lr' puts layers in columns, 'tb' puts them in rows. */
+  function layoutGraph(res, model, dir) {
+    const lr = dir === 'lr', nodes = res.nodes;
+    const step = lr ? NW + GX : NH + GYL, gap = lr ? GY : GA;
+    const size = n => (n.raw ? [RW, RH] : [NW, NH]);
+    const centre = p => (lr ? p.y + p.h / 2 : p.x + p.w / 2);
+    const pos = {}, lens = [];
+    model.layers.forEach((layer, c) => {
+      if (!layer) return;
+      layer.forEach(n => {
         const srcs = n.raw ? [] : n.node.inputs.map(i => pos[nodes[i.item] ? i.item : 'raw:' + i.item]).filter(Boolean);
-        n.key = srcs.length ? srcs.reduce((a, p) => a + p.y + p.h / 2, 0) / srcs.length : 0;
+        n.key = srcs.length ? srcs.reduce((a, p) => a + centre(p), 0) / srcs.length : 0;
       });
-      if (c > 0) col.sort((a, b) => a.key - b.key);
-      let y = PAD;
-      col.forEach(n => { const [w, hh] = dims(n); pos[n.id] = { x: colX(c) + (NW - w) / 2 * (n.raw ? 1 : 0), y, w, h: hh }; y += hh + GY; });
-      totalH = Math.max(totalH, y);
+      if (c > 0) layer.sort((a, b) => a.key - b.key);
+      let a = PAD;
+      layer.forEach(n => {
+        const [w, hh] = size(n), base = PAD + c * step;
+        pos[n.id] = lr ? { x: base + (NW - w) / 2, y: a, w, h: hh } : { x: a, y: base + (NH - hh) / 2, w, h: hh };
+        a += (lr ? hh : w) + gap;
+      });
+      lens[c] = a - gap - PAD;
     });
-    // overflow storage nodes in the last column
-    const spillCol = maxL + 1, spills = [];
-    const spillNodes = t.spill.map(sp => ({ sp, key: pos[sp.node.item].y }));
-    spillNodes.sort((a, b) => a.key - b.key);
-    let sy = PAD;
-    spillNodes.forEach(o => {
-      const y = Math.max(sy, o.key);
-      const p = { x: colX(spillCol), y, w: SW, h: NH };
-      spills.push({ sp: o.sp, p }); sy = y + NH + GY;
+    const maxLen = Math.max(...lens.filter(Number.isFinite));
+    model.layers.forEach((layer, c) => layer && layer.forEach(n => {
+      const shift = (maxLen - lens[c]) / 2, p = pos[n.id];
+      if (lr) p.y += shift; else p.x += shift;
+    }));
+    // overflow nodes sit in one more layer, each as close as it can get to its source
+    const base = PAD + (model.maxL + 1) * step, spillPos = [];
+    let prev = PAD;
+    model.spills.map(sp => ({ sp, want: centre(pos[sp.node.item]) })).sort((a, b) => a.want - b.want).forEach(({ sp, want }) => {
+      const across = lr ? NH : SW, start = Math.max(prev, want - across / 2);
+      spillPos.push({ sp, p: lr ? { x: base, y: start, w: SW, h: NH } : { x: start, y: base, w: SW, h: NH } });
+      prev = start + across + gap;
     });
-    totalH = Math.max(totalH, sy);
-    const W = colX(spillCol) + (spills.length ? SW : -GX) + PAD, H = totalH + PAD;
+    let W = 0, H = 0;
+    const grow = p => { W = Math.max(W, p.x + p.w); H = Math.max(H, p.y + p.h); };
+    Object.values(pos).forEach(grow); spillPos.forEach(o => grow(o.p));
+    return { pos, spillPos, W: W + PAD, H: H + PAD, dir };
+  }
+
+  function drawFlow(res) {
+    const stage = $('stage'); stage.replaceChildren();
+    if (!Object.keys(res.nodes).length) { stage.append(h('div', { class: 'empty' }, 'Nothing to plan yet. Add a target item and a rate per minute.')); return; }
+    const model = graphModel(res), L = layoutGraph(res, model, dir), { pos, spillPos, W, H } = L, lr = dir === 'lr';
     const svg = s('svg', { width: W * zoom, height: H * zoom, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Production flow graph' });
     const eg = s('g'), ng = s('g');
     svg.append(eg, ng);
     const over = new Set(overLimit(res).map(o => o.from + '>' + o.to));
-    // edges
-    const portY = (id, k, n) => { const p = pos[id]; const fan = n > 1 ? (k - (n - 1) / 2) * Math.min(14, (p.h - 20) / (n - 1)) : 0; return p.y + p.h / 2 + fan; };
+    // a port is where an edge meets a card; several edges on one side are fanned out
+    const port = (id, side, k, n) => {
+      const p = pos[id], fan = n > 1 ? (k - (n - 1) / 2) * Math.min(lr ? 14 : 18, ((lr ? p.h : p.w) - 22) / (n - 1)) : 0;
+      return lr ? [side === 'out' ? p.x + p.w : p.x, p.y + p.h / 2 + fan] : [p.x + p.w / 2 + fan, side === 'out' ? p.y + p.h : p.y];
+    };
+    const curve = ([x1, y1], [x2, y2]) => {
+      if (lr) { const d = Math.max(40, (x2 - x1) / 2); return `M${x1},${y1} C${x1 + d},${y1} ${x2 - d},${y2} ${x2},${y2}`; }
+      const d = Math.max(40, (y2 - y1) / 2); return `M${x1},${y1} C${x1},${y1 + d} ${x2},${y2 - d} ${x2},${y2}`;
+    };
     const outCount = {}, inCount = {}, outIdx = {}, inIdx = {};
     const eid = e => [e.raw ? 'raw:' + e.from : e.from, e.to];
     res.edges.forEach(e => { const [a, b] = eid(e); outCount[a] = (outCount[a] || 0) + 1; inCount[b] = (inCount[b] || 0) + 1; });
     res.edges.forEach(e => {
       const [a, b] = eid(e);
-      const pa = pos[a], pb = pos[b]; if (!pa || !pb) return;
+      if (!pos[a] || !pos[b]) return;
       const k1 = outIdx[a] = (outIdx[a] || 0) + 1, k2 = inIdx[b] = (inIdx[b] || 0) + 1;
-      const x1 = pa.x + pa.w, y1 = portY(a, k1 - 1, outCount[a]), x2 = pb.x, y2 = portY(b, k2 - 1, inCount[b]);
-      const dx = Math.max(40, (x2 - x1) / 2);
+      const p1 = port(a, 'out', k1 - 1, outCount[a]), p2 = port(b, 'in', k2 - 1, inCount[b]);
       const bad = over.has(e.from + '>' + e.to);
-      const w = 1.5 + Math.min(5, Math.log10(e.rate + 1) * 1.6);
-      eg.append(s('path', { class: 'edge' + (bad ? ' over' : ''), d: `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`, 'stroke-width': w }));
-      const lx = x1 + (x2 - x1) * 0.5, ly = y1 + (y2 - y1) * 0.5;
-      eg.append(s('text', { class: 'elabel' + (bad ? ' over' : ''), x: lx, y: ly - 5, 'text-anchor': 'middle' }, `${e.item} ${fmt(e.rate)}`));
+      eg.append(s('path', { class: 'edge' + (bad ? ' over' : ''), d: curve(p1, p2), 'stroke-width': 1.5 + Math.min(5, Math.log10(e.rate + 1) * 1.6) }));
+      eg.append(s('text', { class: 'elabel' + (bad ? ' over' : ''), x: (p1[0] + p2[0]) / 2, y: (p1[1] + p2[1]) / 2 - 5, 'text-anchor': 'middle' }, `${e.item} ${fmt(e.rate)}`));
     });
-    // nodes
-    cols.forEach(col => col && col.forEach(n => {
+    model.layers.forEach(layer => layer && layer.forEach(n => {
       const p = pos[n.id];
       if (n.raw) {
         const rate = res.raw[n.item], ex = Solver.extraction(D, n.item, rate, state);
@@ -280,11 +299,11 @@
       else if (r.alt) g.append(s('text', { class: 'tag', x: p.w - 10, y: 61, 'text-anchor': 'end', style: 'fill:var(--accent)' }, 'ALT'));
       ng.append(g);
     }));
-    // overflow nodes + dashed edges
-    spills.forEach(({ sp, p }) => {
+    spillPos.forEach(({ sp, p }) => {
       const src = pos[sp.node.item];
-      const x1 = src.x + src.w, y1 = src.y + src.h / 2, x2 = p.x, y2 = p.y + p.h / 2, dx = Math.max(40, (x2 - x1) / 2);
-      eg.append(s('path', { class: 'edge spill', d: `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`, 'stroke-width': 2 }));
+      const a = lr ? [src.x + src.w, src.y + src.h / 2] : [src.x + src.w / 2, src.y + src.h];
+      const b = lr ? [p.x, p.y + p.h / 2] : [p.x + p.w / 2, p.y];
+      eg.append(s('path', { class: 'edge spill', d: curve(a, b), 'stroke-width': 2 }));
       const st = Solver.storage(D, sp.item, sp.rate, state.container);
       ng.append(s('g', { class: 'node spill', transform: `translate(${p.x},${p.y})` },
         s('title', null, `${st.name} holds ${st.capacity.toLocaleString()} ${st.unit} of ${sp.item}`),
@@ -296,6 +315,32 @@
     });
     stage.append(svg);
   }
+
+  /** Button action: pick the direction and zoom that make the graph easiest to read in the current window.
+   *  If a direction shows the whole graph at 75% or more, use the larger fit. Otherwise fill the window's width
+   *  and scroll down, because small text is harder to read than a scrollbar. */
+  function fitView() {
+    const stage = $('stage'), res = lastResult, note = $('fit-note');
+    if (!res || !Object.keys(res.nodes).length || !stage.clientWidth) return;
+    const model = graphModel(res), cw = stage.clientWidth - 16, ch = stage.clientHeight - 16;
+    const fits = ['lr', 'tb'].map(d => { const L = layoutGraph(res, model, d); return { d, W: L.W, H: L.H, all: Math.min(cw / L.W, ch / L.H), wide: cw / L.W }; });
+    const [lr, tb] = fits;
+    let pick, scale;
+    if (Math.max(lr.all, tb.all) >= 0.75) {
+      pick = tb.all > lr.all * 1.05 ? tb : lr; // keep left to right unless top to bottom is clearly larger
+      scale = Math.min(1.6, pick.all);
+    } else {
+      pick = tb.wide > lr.wide ? tb : lr;
+      scale = Math.max(0.5, Math.min(1, pick.wide));
+    }
+    dir = pick.d;
+    zoom = Math.floor(scale * 100) / 100;
+    drawFlow(res);
+    stage.scrollTo(0, 0);
+    const more = pick.W * zoom > cw + 1 ? ' Scroll across for the rest.' : pick.H * zoom > ch + 1 ? ' Scroll down for the rest.' : '';
+    note.textContent = `Arranged ${dir === 'lr' ? 'left to right' : 'top to bottom'} at ${Math.round(zoom * 100)}%.` + more;
+  }
+  function resetView() { dir = 'lr'; zoom = 1; $('fit-note').textContent = ''; if (lastResult) drawFlow(lastResult); }
 
   // ---------- tables ----------
   function drawTables(res) {
