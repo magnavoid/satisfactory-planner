@@ -138,8 +138,8 @@
     $('preset-note').textContent = cur ? cur.note : '';
     renderSummary(res); renderWarnings(res);
     const flow = state.view === 'flow';
-    $('stage').hidden = !flow; $('tables').hidden = flow; $('zoomctl').hidden = !flow;
-    $('viewhint').textContent = flow ? 'Click a machine node to change its recipe.' : 'Click a recipe name to change it.';
+    $('stage').hidden = !flow; $('tables').hidden = flow; $('zoomctl').hidden = !flow; if (!flow) $('legend').hidden = true;
+    $('viewhint').textContent = flow ? 'Click a machine to change its recipe. Hover a line to follow a material; click it to show only that material.' : 'Click a recipe name to change it.';
     if (flow) drawFlow(res); else drawTables(res);
   }
 
@@ -213,27 +213,43 @@
     const step = lr ? NW + GX : NH + GYL, gap = lr ? GY : GA;
     const size = n => (n.raw ? [RW, RH] : [NW, NH]);
     const centre = p => (lr ? p.y + p.h / 2 : p.x + p.w / 2);
-    const pos = {}, lens = [];
-    model.layers.forEach((layer, c) => {
-      if (!layer) return;
-      layer.forEach(n => {
-        const srcs = n.raw ? [] : n.node.inputs.map(i => pos[nodes[i.item] ? i.item : 'raw:' + i.item]).filter(Boolean);
-        n.key = srcs.length ? srcs.reduce((a, p) => a + centre(p), 0) / srcs.length : 0;
+    let pos, lens;
+    const place = () => {
+      pos = {}; lens = [];
+      model.layers.forEach((layer, c) => {
+        if (!layer) return;
+        layer.forEach(n => {
+          const srcs = n.raw ? [] : n.node.inputs.map(i => pos[nodes[i.item] ? i.item : 'raw:' + i.item]).filter(Boolean);
+          n.key = srcs.length ? srcs.reduce((a, p) => a + centre(p), 0) / srcs.length : n.key || 0;
+        });
+        if (c > 0 || layer.some(n => n.sorted)) layer.sort((a, b) => a.key - b.key);
+        let a = PAD;
+        layer.forEach(n => {
+          const [w, hh] = size(n), base = PAD + c * step;
+          pos[n.id] = lr ? { x: base + (NW - w) / 2, y: a, w, h: hh } : { x: a, y: base + (NH - hh) / 2, w, h: hh };
+          a += (lr ? hh : w) + gap;
+        });
+        lens[c] = a - gap - PAD;
       });
-      if (c > 0) layer.sort((a, b) => a.key - b.key);
-      let a = PAD;
-      layer.forEach(n => {
-        const [w, hh] = size(n), base = PAD + c * step;
-        pos[n.id] = lr ? { x: base + (NW - w) / 2, y: a, w, h: hh } : { x: a, y: base + (NH - hh) / 2, w, h: hh };
-        a += (lr ? hh : w) + gap;
+      const maxLen = Math.max(...lens.filter(Number.isFinite));
+      model.layers.forEach((layer, c) => layer && layer.forEach(n => {
+        const shift = (maxLen - lens[c]) / 2, p = pos[n.id];
+        if (lr) p.y += shift; else p.x += shift;
+      }));
+    };
+    place();
+    // second pass: put each raw resource beside the machines that use it, so its lines cross fewer others
+    const first = model.layers[0];
+    if (first && first.length > 1 && first.every(n => n.raw)) {
+      const users = {};
+      model.layers.forEach(l => l && l.forEach(n => { if (!n.raw) n.node.inputs.forEach(i => (users[i.item] = users[i.item] || []).push(n.id)); }));
+      first.forEach(n => {
+        const u = (users[n.item] || []).filter(id => pos[id]);
+        n.key = u.length ? u.reduce((a, id) => a + centre(pos[id]), 0) / u.length : 0; n.sorted = true;
       });
-      lens[c] = a - gap - PAD;
-    });
-    const maxLen = Math.max(...lens.filter(Number.isFinite));
-    model.layers.forEach((layer, c) => layer && layer.forEach(n => {
-      const shift = (maxLen - lens[c]) / 2, p = pos[n.id];
-      if (lr) p.y += shift; else p.x += shift;
-    }));
+      first.sort((a, b) => a.key - b.key);
+      place();
+    }
     // overflow nodes sit in one more layer, each as close as it can get to its source
     const base = PAD + (model.maxL + 1) * step, spillPos = [];
     let prev = PAD;
@@ -248,46 +264,138 @@
     return { pos, spillPos, W: W + PAD, H: H + PAD, dir };
   }
 
+  // ---------- material colors and the per-material view ----------
+  const NCOL = 10;
+  let trace = '', measureCtx = null;
+  /** One color per material in the plan. A name picks its starting color, so Iron Plate keeps
+   *  the same one from plan to plan unless two materials in this plan land on the same slot. */
+  function materialColors(res) {
+    const items = [...new Set(res.edges.map(e => e.from))].sort(), used = Array(NCOL).fill(0), map = {};
+    items.forEach(it => {
+      let hash = 0; for (const ch of it) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+      let i = hash % NCOL, n = 0;
+      while (used[i] && n < NCOL) { i = (i + 1) % NCOL; n++; }
+      if (n === NCOL) i = used.indexOf(Math.min(...used));
+      used[i]++; map[it] = i;
+    });
+    return map;
+  }
+  /** The graph as currently shown: everything, or only the lines that carry the chosen material. */
+  function viewData(res) {
+    const full = graphModel(res), t = trace && (res.nodes[trace] || res.raw[trace]) ? trace : '';
+    if (!t) return { model: full, edges: res.edges, t };
+    const edges = res.edges.filter(e => e.from === t), keep = new Set();
+    edges.forEach(e => { keep.add(e.raw ? 'raw:' + e.from : e.from); keep.add(e.to); });
+    if (res.nodes[t]) keep.add(t);
+    if (res.raw[t]) keep.add('raw:' + t);
+    const spills = full.spills.filter(sp => sp.item === t);
+    spills.forEach(sp => keep.add(sp.node.item));
+    const layers = full.layers.map(l => (l || []).filter(n => keep.has(n.id))).filter(l => l.length);
+    return { model: { layers, maxL: layers.length - 1, spills }, edges, t };
+  }
+  function setTrace(item) { trace = trace === item ? '' : item; if (lastResult) drawFlow(lastResult); }
+  function textWidth(str, font) {
+    measureCtx = measureCtx || document.createElement('canvas').getContext('2d');
+    measureCtx.font = font; return measureCtx.measureText(str).width;
+  }
+  const clip = (str, max, font) => {
+    if (textWidth(str, font) <= max) return str;
+    while (str.length > 1 && textWidth(str + '…', font) > max) str = str.slice(0, -1);
+    return str + '…';
+  };
+
   function drawFlow(res) {
-    const stage = $('stage'); stage.replaceChildren();
-    if (!Object.keys(res.nodes).length) { stage.append(h('div', { class: 'empty' }, 'Nothing to plan yet. Add a target item and a rate per minute.')); return; }
-    const model = graphModel(res), L = layoutGraph(res, model, dir), { pos, spillPos, W, H } = L, lr = dir === 'lr';
+    const stage = $('stage'), legend = $('legend'); stage.replaceChildren(); legend.replaceChildren();
+    if (!Object.keys(res.nodes).length) { legend.hidden = true; stage.append(h('div', { class: 'empty' }, 'Nothing to plan yet. Add a target item and a rate per minute.')); return; }
+    const { model, edges, t } = viewData(res), colors = materialColors(res);
+    const L = layoutGraph(res, model, dir), { pos, spillPos, W, H } = L, lr = dir === 'lr';
     const svg = s('svg', { width: W * zoom, height: H * zoom, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Production flow graph' });
-    const eg = s('g'), ng = s('g');
-    svg.append(eg, ng);
+    const eg = s('g'), ng = s('g'), lg = s('g');
+    svg.append(eg, ng, lg);
     const over = new Set(overLimit(res).map(o => o.from + '>' + o.to));
-    // a port is where an edge meets a card; several edges on one side are fanned out
+    const fluid = it => !!(D.items[it] && D.items[it].fluid);
+    const nid = e => (e.raw ? 'raw:' + e.from : e.from);
+    const cen = id => (lr ? pos[id].y + pos[id].h / 2 : pos[id].x + pos[id].w / 2);
+    // a port is where an edge meets a card; several edges on one side are fanned out, ordered by where they lead
+    const outs = {}, ins = {};
+    edges.forEach(e => { if (!pos[nid(e)] || !pos[e.to]) return; (outs[nid(e)] = outs[nid(e)] || []).push(e); (ins[e.to] = ins[e.to] || []).push(e); });
+    Object.values(outs).forEach(l => l.sort((a, b) => cen(a.to) - cen(b.to)));
+    Object.values(ins).forEach(l => l.sort((a, b) => cen(nid(a)) - cen(nid(b))));
     const port = (id, side, k, n) => {
       const p = pos[id], fan = n > 1 ? (k - (n - 1) / 2) * Math.min(lr ? 14 : 18, ((lr ? p.h : p.w) - 22) / (n - 1)) : 0;
       return lr ? [side === 'out' ? p.x + p.w : p.x, p.y + p.h / 2 + fan] : [p.x + p.w / 2 + fan, side === 'out' ? p.y + p.h : p.y];
     };
-    const curve = ([x1, y1], [x2, y2]) => {
-      if (lr) { const d = Math.max(40, (x2 - x1) / 2); return `M${x1},${y1} C${x1 + d},${y1} ${x2 - d},${y2} ${x2},${y2}`; }
-      const d = Math.max(40, (y2 - y1) / 2); return `M${x1},${y1} C${x1},${y1 + d} ${x2},${y2 - d} ${x2},${y2}`;
+    const ctrl = ([x1, y1], [x2, y2]) => {
+      if (lr) { const d = Math.max(40, (x2 - x1) / 2); return [[x1 + d, y1], [x2 - d, y2]]; }
+      const d = Math.max(40, (y2 - y1) / 2); return [[x1, y1 + d], [x2, y2 - d]];
     };
-    const outCount = {}, inCount = {}, outIdx = {}, inIdx = {};
-    const eid = e => [e.raw ? 'raw:' + e.from : e.from, e.to];
-    res.edges.forEach(e => { const [a, b] = eid(e); outCount[a] = (outCount[a] || 0) + 1; inCount[b] = (inCount[b] || 0) + 1; });
-    res.edges.forEach(e => {
-      const [a, b] = eid(e);
-      if (!pos[a] || !pos[b]) return;
-      const k1 = outIdx[a] = (outIdx[a] || 0) + 1, k2 = inIdx[b] = (inIdx[b] || 0) + 1;
-      const p1 = port(a, 'out', k1 - 1, outCount[a]), p2 = port(b, 'in', k2 - 1, inCount[b]);
-      const bad = over.has(e.from + '>' + e.to);
-      eg.append(s('path', { class: 'edge' + (bad ? ' over' : ''), d: curve(p1, p2), 'stroke-width': 1.5 + Math.min(5, Math.log10(e.rate + 1) * 1.6) }));
-      eg.append(s('text', { class: 'elabel' + (bad ? ' over' : ''), x: (p1[0] + p2[0]) / 2, y: (p1[1] + p2[1]) / 2 - 5, 'text-anchor': 'middle' }, `${e.item} ${fmt(e.rate)}`));
+    const curve = (p1, p2) => { const [c1, c2] = ctrl(p1, p2); return `M${p1[0]},${p1[1]} C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`; };
+    const at = (p1, p2, u) => {
+      const [c1, c2] = ctrl(p1, p2), m = 1 - u, f = i => m * m * m * p1[i] + 3 * m * m * u * c1[i] + 3 * m * u * u * c2[i] + u * u * u * p2[i];
+      return [f(0), f(1)];
+    };
+    // label boxes avoid the cards and each other
+    const taken = Object.values(pos).map(p => ({ x: p.x - 4, y: p.y - 4, w: p.w + 8, h: p.h + 8 }));
+    spillPos.forEach(o => taken.push({ x: o.p.x - 4, y: o.p.y - 4, w: o.p.w + 8, h: o.p.h + 8 }));
+    const clash = b => taken.some(o => b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y);
+    const reg = [], nodeEl = {};
+    edges.forEach(e => {
+      const a = nid(e); if (!pos[a] || !pos[e.to]) return;
+      const p1 = port(a, 'out', outs[a].indexOf(e), outs[a].length), p2 = port(e.to, 'in', ins[e.to].indexOf(e), ins[e.to].length);
+      const bad = over.has(e.from + '>' + e.to), col = `var(--c${colors[e.from]})`, d = curve(p1, p2), sw = 1.5 + Math.min(4.5, Math.log10(e.rate + 1) * 1.5);
+      const nameFont = '600 11px "IBM Plex Sans", system-ui, sans-serif';
+      const gapMax = lr ? GX - 16 : 190, name = clip(e.item, gapMax - 14, nameFont), rate = `${fmt(e.rate)}/min`;
+      const bw = Math.max(textWidth(name, nameFont), textWidth(rate, '500 11px "IBM Plex Mono", monospace')) + 14, bh = 31;
+      let spot = null;
+      for (const u of [0.5, 0.4, 0.6, 0.3, 0.7, 0.22, 0.78]) {
+        const [cx, cy] = at(p1, p2, u), box = { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh };
+        if (!clash(box)) { spot = box; break; }
+      }
+      const els = [];
+      if (bad) { const halo = s('path', { class: 'edge-halo', d, 'stroke-width': sw + 6 }); eg.append(halo); els.push(halo); }
+      const path = s('path', { class: 'edge', d, 'stroke-width': sw, style: `stroke:${col}${fluid(e.from) ? ';stroke-dasharray:12 5' : ''}` });
+      const hit = s('path', { class: 'edge-hit', d }, s('title', null, `${e.item}: ${fmt(e.rate)}/min from ${e.from} to ${e.to}. Click to show only this material.`));
+      eg.append(path, hit); els.push(path);
+      const entry = { item: e.from, a, b: e.to, els };
+      const wire = el => {
+        el.addEventListener('mouseenter', () => lightItem(e.from)); el.addEventListener('mouseleave', dimOff);
+        el.addEventListener('click', () => setTrace(e.from));
+      };
+      wire(hit);
+      if (spot) {
+        const g = s('g', { class: 'pill' + (bad ? ' over' : ''), transform: `translate(${spot.x},${spot.y})` },
+          s('rect', { width: bw, height: bh, rx: 6, style: `stroke:${col}` }),
+          s('text', { class: 'pn', x: bw / 2, y: 13, 'text-anchor': 'middle' }, name),
+          s('text', { class: 'pr', x: bw / 2, y: 25, 'text-anchor': 'middle' }, rate));
+        wire(g); lg.append(g); els.push(g); taken.push(spot);
+      }
+      reg.push(entry);
     });
+    const lightUp = (nodes, entries) => {
+      svg.classList.add('dim');
+      entries.forEach(r => r.els.forEach(el => el.classList.add('hot')));
+      nodes.forEach(id => nodeEl[id] && nodeEl[id].classList.add('hot'));
+    };
+    function dimOff() { svg.classList.remove('dim'); svg.querySelectorAll('.hot').forEach(x => x.classList.remove('hot')); }
+    function lightItem(item) { dimOff(); const m = reg.filter(r => r.item === item); lightUp(m.flatMap(r => [r.a, r.b]), m); }
+    function lightNode(id) { dimOff(); const m = reg.filter(r => r.a === id || r.b === id); lightUp([id, ...m.flatMap(r => [r.a, r.b])], m); }
+    const watch = (g, id) => {
+      nodeEl[id] = g;
+      g.addEventListener('mouseenter', () => lightNode(id)); g.addEventListener('mouseleave', dimOff);
+      g.addEventListener('focus', () => lightNode(id)); g.addEventListener('blur', dimOff);
+    };
     model.layers.forEach(layer => layer && layer.forEach(n => {
       const p = pos[n.id];
       if (n.raw) {
         const rate = res.raw[n.item], ex = Solver.extraction(D, n.item, rate, state);
-        ng.append(s('g', { class: 'node raw', transform: `translate(${p.x},${p.y})` },
-          s('title', null, `${n.item}: ${fmt(rate)}/min needed`),
+        const g = s('g', { class: 'node raw', transform: `translate(${p.x},${p.y})` },
+          s('title', null, `${n.item}: ${fmt(rate)}${unit(n.item) ? ' m³' : ''}/min needed`),
           s('rect', { class: 'card', width: p.w, height: p.h, rx: 6 }),
           s('rect', { class: 'stripe', width: 6, height: p.h, rx: 2 }),
           s('text', { class: 't1', x: 16, y: 24 }, n.item),
           s('text', { class: 't2', x: 16, y: 43 }, `${fmt(rate)}${unit(n.item) ? ' m³' : ''}/min`),
-          s('text', { class: 't3', x: 16, y: 58 }, ex ? `${ex.count}× ${ex.label}` : 'External supply')));
+          s('text', { class: 't3', x: 16, y: 58 }, ex ? `${ex.count}× ${ex.label}` : 'External supply'));
+        watch(g, n.id); ng.append(g);
         return;
       }
       const nd = n.node, r = nd.recipe;
@@ -305,22 +413,39 @@
         s('text', { class: 't3', x: 16, y: 76 }, r.alt ? 'Alt: ' + r.name : fmt(nd.power, 1) + ' MW'));
       if (nd.target) g.append(s('text', { class: 'tag', x: p.w - 10, y: 61, 'text-anchor': 'end', style: 'fill:var(--accent)' }, 'TARGET ' + fmt(nd.target) + '/min'));
       else if (r.alt) g.append(s('text', { class: 'tag', x: p.w - 10, y: 61, 'text-anchor': 'end', style: 'fill:var(--accent)' }, 'ALT'));
-      ng.append(g);
+      watch(g, n.id); ng.append(g);
     }));
-    spillPos.forEach(({ sp, p }) => {
-      const src = pos[sp.node.item];
+    spillPos.forEach(({ sp, p }, i) => {
+      const src = pos[sp.node.item], sid = 'spill:' + i;
       const a = lr ? [src.x + src.w, src.y + src.h / 2] : [src.x + src.w / 2, src.y + src.h];
       const b = lr ? [p.x, p.y + p.h / 2] : [p.x + p.w / 2, p.y];
-      eg.append(s('path', { class: 'edge spill', d: curve(a, b), 'stroke-width': 2 }));
+      const sl = s('path', { class: 'edge spill', d: curve(a, b), 'stroke-width': 2 });
+      eg.append(sl); reg.push({ item: sp.item, a: sp.node.item, b: sid, els: [sl], spill: true });
       const st = Solver.storage(D, sp.item, sp.rate, state.container);
-      ng.append(s('g', { class: 'node spill', transform: `translate(${p.x},${p.y})` },
+      const g = s('g', { class: 'node spill', transform: `translate(${p.x},${p.y})` },
         s('title', null, `${st.name} holds ${st.capacity.toLocaleString()} ${st.unit} of ${sp.item}`),
         s('rect', { class: 'card', width: p.w, height: p.h, rx: 6 }),
         s('text', { class: 'tag', x: 12, y: 18, style: 'fill:var(--warn)' }, sp.byproduct ? 'BYPRODUCT OVERFLOW' : 'OVERFLOW STORAGE'),
         s('text', { class: 't1', x: 12, y: 40 }, `${sp.item} +${fmt(sp.rate)}/min`),
         s('text', { class: 't2', x: 12, y: 58 }, `${st.name} full in ${dur(st.minutesToFill)}`),
-        s('text', { class: 't3', x: 12, y: 74 }, `${st.capacity.toLocaleString()} ${st.unit} capacity`)));
+        s('text', { class: 't3', x: 12, y: 74 }, `${st.capacity.toLocaleString()} ${st.unit} capacity`));
+      watch(g, sid); ng.append(g);
     });
+    // legend: one chip per material; hover to follow it, click to show only it
+    const mats = [...new Set(res.edges.map(e => e.from))];
+    legend.hidden = !mats.length;
+    if (mats.length) {
+      legend.append(h('span', { class: 'lead' }, t ? `Showing only ${t}.` : 'Materials:'));
+      mats.forEach(it => {
+        const chip = h('button', { class: 'chip', type: 'button', 'aria-pressed': String(it === t), title: it === t ? 'Show all materials' : `Show only ${it}` },
+          h('span', { class: 'sw' + (fluid(it) ? ' fluid' : ''), style: `--c:var(--c${colors[it]})` }), it);
+        chip.addEventListener('click', () => setTrace(it));
+        chip.addEventListener('mouseenter', () => lightItem(it)); chip.addEventListener('mouseleave', dimOff);
+        chip.addEventListener('focus', () => lightItem(it)); chip.addEventListener('blur', dimOff);
+        legend.append(chip);
+      });
+      if (t) { const all = h('button', { class: 'btn', type: 'button' }, 'Show all'); all.addEventListener('click', () => setTrace(t)); legend.append(all); }
+    }
     stage.append(svg);
   }
 
@@ -330,7 +455,7 @@
   function fitView() {
     const stage = $('stage'), res = lastResult, note = $('fit-note');
     if (!res || !Object.keys(res.nodes).length || !stage.clientWidth) return;
-    const model = graphModel(res), cw = stage.clientWidth - 16, ch = stage.clientHeight - 16;
+    const model = viewData(res).model, cw = stage.clientWidth - 16, ch = stage.clientHeight - 16;
     const fits = ['lr', 'tb'].map(d => { const L = layoutGraph(res, model, d); return { d, W: L.W, H: L.H, all: Math.min(cw / L.W, ch / L.H), wide: cw / L.W }; });
     const [lr, tb] = fits;
     let pick, scale;

@@ -8,7 +8,8 @@ This is an unofficial fan project. It is not affiliated with or endorsed by Coff
 
 ## Features
 
-- The flow graph puts raw resources on the left and targets on the right. Arrows are labelled in items per minute, and each node shows its machine count, clock speed and power draw. A table view lists the same plan.
+- The flow graph puts raw resources on the left and targets on the right. Each material has its own line color, listed in a legend above the graph, and every line has a label with the item and its rate per minute. Pipelines are dashed. Each node shows its machine count, clock speed and power draw. A table view lists the same plan.
+- Hover a machine to light up its inputs and outputs, or hover a line or legend entry to follow one material. Click a line or legend entry to show only that material, and click it again to show everything.
 - The Fit to screen button picks left to right or top to bottom, whichever shows the whole graph larger in your window, and sets the zoom to match. Nothing moves until you click it, and Reset view returns to the default.
 - Click any node to swap its recipe between the standard one and any alternate. Everything recalculates.
 - There are two sizing modes. Whole at 100% rounds machines up and runs them flat out, so extra output becomes overflow. Underclock rounds the count up and lowers the clock so output matches demand.
