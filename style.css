@@ -59,6 +59,8 @@ main { flex: 1; min-height: 0; display: flex; }
 #reference { width: 100%; overflow: auto; padding: 20px; }
 [hidden] { display: none !important; }
 
+#planner.rail-collapsed { grid-template-columns: minmax(0, 1fr); }
+#planner.rail-collapsed aside.rail { display: none; }
 aside.rail { background: var(--panel); border-right: 1px solid var(--line); overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 18px; }
 .rail h2, .sec h2 { margin: 0 0 8px; font: 700 15px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .row { display: flex; gap: 8px; align-items: center; }

@@ -45,7 +45,7 @@
 
   // ---------- state ----------
   function defaults() {
-    return { targets: [{ item: 'Reinforced Iron Plate', rate: 10 }, { item: 'Rotor', rate: 3 }], choice: {}, preset: 'rip-rotor-overflow', mode: 'whole', miner: 'Miner Mk.2', purity: 'normal', belt: 'Mk.3', pipe: 'Mk.2', container: 'Standard', view: 'flow', tab: 'planner' };
+    return { targets: [{ item: 'Reinforced Iron Plate', rate: 10 }, { item: 'Rotor', rate: 3 }], choice: {}, preset: 'rip-rotor-overflow', railCollapsed: false, mode: 'whole', miner: 'Miner Mk.2', purity: 'normal', belt: 'Mk.3', pipe: 'Mk.2', container: 'Standard', view: 'flow', tab: 'planner' };
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage may be unavailable */ }
@@ -102,8 +102,16 @@
     $('copy-plan').onclick = copyPlan;
     $('zoom-in').onclick = () => { zoom = Math.min(1.6, zoom + 0.15); drawFlow(lastResult); };
     $('zoom-out').onclick = () => { zoom = Math.max(0.3, zoom - 0.15); drawFlow(lastResult); };
+    $('rail-toggle').onclick = () => { state.railCollapsed = !state.railCollapsed; applyRail(); save(); };
     $('fit-view').onclick = fitView;
     $('reset-view').onclick = resetView;
+  }
+
+  function applyRail() {
+    const c = !!state.railCollapsed, btn = $('rail-toggle');
+    $('planner').classList.toggle('rail-collapsed', c);
+    btn.textContent = c ? 'Show settings' : 'Hide settings';
+    btn.setAttribute('aria-expanded', String(!c));
   }
 
   function applyPreset(id) {
@@ -470,7 +478,7 @@
       D = data; PRESETS = presets;
       load(hotData || {});
       $('datanote').textContent = `${D.recipes.length} recipes · ${D.recipes.filter(r => r.alt).length} alternates`;
-      bindOptions(); renderTargets();
+      bindOptions(); applyRail(); renderTargets();
       document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
       window.addEventListener('hashchange', () => { const n = location.hash.slice(1); if (n === 'planner' || n === 'reference') setTab(n); });
       const hashTab = location.hash.slice(1);
